@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>好運彩券行：超擬真刮到破產版（雲端連線版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 50% 20%, #2d110d 0%, #0f0503 100%);
+            color: #fff8e7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* 置中手機直式外框容器 */
+        #app-shell {
+            width: 100%;
+            max-width: 460px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            position: relative;
+            background: #3d120c;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.92);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* 跑馬燈動畫 */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 20s linear infinite;
+        }
+
+        /* 立體招牌與招財貓 */
+        .sign-3d {
+            background: linear-gradient(180deg, #dc2626 0%, #991b1b 60%, #7f1d1d 100%);
+            border: 3px solid #fde047;
+            box-shadow: 0 4px 0 #7f1d1d, 0 8px 18px rgba(0,0,0,0.6), inset 0 2px 10px rgba(254, 240, 138, 0.35);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.85), 0 0 8px rgba(253, 224, 71, 0.65);
+        }
+        @keyframes catWave {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .animate-wave {
+            transform-origin: bottom center;
+            animation: catWave 2.2s infinite ease-in-out;
+        }
+
+        /* 3D 玻璃展示櫃與厚疊斜放刮刮樂 */
+        .glass-showcase-3d {
+            background: linear-gradient(180deg, #78350f 0%, #451a03 100%);
+            border-top: 5px solid #fbbf24;
+            border-bottom: 5px solid #290f02;
+            box-shadow: inset 0 10px 24px rgba(0,0,0,0.65);
+            perspective: 900px;
+            position: relative;
+        }
+        .glass-glare {
+            pointer-events: none;
+            background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 32%, transparent 33%, rgba(255,255,255,0.12) 58%, transparent 59%);
+        }
+        .ticket-3d-stack {
+            transform: rotateX(10deg) translateZ(0);
+            transform-style: preserve-3d;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            box-shadow: 0 3px 0 #fef3c7, 0 5px 0 #d97706, 0 7px 0 #fef3c7, 0 9px 0 #b45309, 0 12px 16px rgba(0, 0, 0, 0.65);
+        }
+        .ticket-3d-stack:hover { transform: rotateX(2deg) translateY(-3px) scale(1.02); }
+        .ticket-3d-stack:active { transform: rotateX(0deg) translateY(3px) scale(0.98); }
+
+        /* 綠色立體刮獎墊 */
+        .green-mat-bg {
+            background:
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 10px),
+                radial-gradient(circle at 50% 35%, #16a34a 0%, #15803d 55%, #064e3b 100%);
+            box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.55);
+            perspective: 1000px;
+        }
+        .sticker-no-loan {
+            background: #ffffff;
+            color: #dc2626;
+            border: 3px solid #ef4444;
+            box-shadow: 0 4px 0 #b91c1c, 0 8px 16px rgba(0,0,0,0.45);
+            transform: rotate(-3deg);
+        }
+
+        /* 超擬真紙本刮刮樂外框 + 防偽浮水印紋理 */
+        .real-ticket-card {
+            transform-style: preserve-3d;
+            transition: transform 0.14s ease-out;
+            box-shadow: 0 6px 0 #d6d3d1, 0 10px 0 #78716c, 0 20px 35px rgba(0,0,0,0.7);
+            position: relative;
+        }
+        .watermark-layer {
+            background-image: repeating-linear-gradient(
+                -35deg,
+                rgba(255, 255, 255, 0.06) 0px,
+                rgba(255, 255, 255, 0.06) 12px,
+                transparent 12px,
+                transparent 28px
+            );
+        }
+        .metallic-title {
+            background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #d97706 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.7));
+        }
+        .price-seal {
+            background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 65%, #b45309);
+            border: 2px solid #fffbeb;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+        }
+        .ribbon-banner {
+            background: linear-gradient(90deg, #b91c1c 0%, #ef4444 50%, #991b1b 100%);
+            border: 1.5px solid #fde047;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+        .barcode-stripes {
+            height: 22px;
+            background: repeating-linear-gradient(
+                90deg,
+                #111827 0px, #111827 2px,
+                transparent 2px, transparent 4px,
+                #111827 4px, #111827 5px,
+                transparent 5px, transparent 8px,
+                #111827 8px, #111827 11px,
+                transparent 11px, transparent 13px
+            );
+        }
+
+        /* 獨立銀漆刮格 */
+        .foil-zone {
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.22);
+        }
+        .foil-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: none;
+            z-index: 10;
+        }
+
+        /* 拿 $10 硬幣的 Q版手 */
+        #coin-hand {
+            position: fixed;
+            z-index: 80;
+            pointer-events: none;
+            width: 78px;
+            height: 78px;
+            transform: translate(-18px, -22px);
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.5));
+        }
+
+        /* 銀色金屬碎屑粒子 */
+        .silver-crumb {
+            position: fixed;
+            z-index: 75;
+            pointer-events: none;
+            border-radius: 1px;
+            background: linear-gradient(135deg, #f8fafc, #64748b);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+        }
+
+        /* 木質兌獎桌 */
+        .desk-wood-bg {
+            background:
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 2px, transparent 2px, transparent 24px),
+                radial-gradient(circle at 50% 30%, #92400e 0%, #5c2808 60%, #3b1703 100%);
+        }
+        .crt-screen {
+            font-family: 'VT323', 'Noto Sans TC', monospace;
+            background: radial-gradient(circle at center, #064e3b 0%, #022c22 75%, #011913 100%);
+            border: 5px solid #334155;
+            box-shadow: inset 0 0 22px rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+            text-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        .crt-screen::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1px, transparent 1px, transparent 3px);
+            pointer-events: none;
+        }
+        @keyframes laserMove {
+            0%, 100% { top: 10%; }
+            50% { top: 86%; }
+        }
+        .scanner-laser {
+            position: absolute;
+            left: 8%; right: 8%; height: 3px;
+            background: #ef4444;
+            box-shadow: 0 0 10px 3px rgba(239, 68, 68, 0.95);
+            animation: laserMove 1s infinite ease-in-out;
+        }
+        .scanner-active .scanner-laser { animation-duration: 0.16s; background: #fef08a; }
+
+        /* 金幣噴飛粒子 */
+        @keyframes coinFly {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.55) rotate(540deg); opacity: 0; }
+        }
+        .flying-coin {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            width: 28px; height: 28px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 60%, #b45309);
+            border: 2px solid #fde047;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 13px; color: #78350f;
+            animation: coinFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 立體按鈕 */
+        .btn-gold {
+            background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+            color: #451a03;
+            font-weight: 900;
+            border: 2px solid #fef9c3;
+            box-shadow: 0 4px 0 #b45309, 0 6px 14px rgba(0,0,0,0.4);
+            transition: transform 0.1s;
+        }
+        .btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 #b45309; }
+        .btn-dark {
+            background: linear-gradient(180deg, #57534e 0%, #292524 100%);
+            color: #fff8e7;
+            font-weight: 900;
+            border: 2px solid #78716c;
+            box-shadow: 0 4px 0 #1c1917;
+            transition: transform 0.1s;
+        }
+        .btn-dark:active { transform: translateY(3px); box-shadow: 0 1px 0 #1c1917; }
+        .btn-reborn {
+            background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+            color: #fff1f2;
+            font-weight: 900;
+            border: 2px solid #fecdd3;
+            box-shadow: 0 3px 0 #881337;
+            transition: transform 0.1s;
+        }
+        .btn-reborn:active { transform: translateY(2px); box-shadow: 0 1px 0 #881337; }
+    </style>
+</head>
+<body>
+    <div id="app-shell">
+
+        <!-- 頂部狀態列 -->
+        <header class="bg-[#230b07] px-2 py-2 flex items-center justify-between gap-1 border-b border-amber-500/40 shrink-0 z-30">
+            <div class="flex items-center gap-1">
+                <button id="btn-back" type="button" class="hidden bg-stone-800 hover:bg-stone-700 text-amber-100 text-xs font-bold px-2 py-1.5 rounded-lg border border-stone-600">←</button>
+                <div class="bg-gradient-to-b from-amber-300 to-amber-500 text-red-950 rounded-full px-2.5 py-1 font-black text-xs sm:text-sm shadow border border-yellow-100 flex items-center gap-0.5 tabular-nums">
+                    <span>$</span><span id="hud-cash">3,000</span>
+                </div>
+                <button id="btn-reborn-top" type="button" class="btn-reborn text-[10px] px-2 py-1 rounded-lg">🔄投胎</button>
+            </div>
+            <div class="flex items-center gap-1">
+                <button id="btn-help" type="button" class="bg-stone-800 text-amber-100 text-[10px] font-bold px-1.5 py-1.5 rounded-lg border border-stone-600">玩法</button>
+                <button id="btn-ledger" type="button" class="bg-stone-800 text-amber-100 text-[10px] font-bold px-1.5 py-1.5 rounded-lg border border-stone-600">帳本</button>
+                <button id="btn-lb-top" type="button" class="bg-amber-600 text-white text-[10px] font-black px-1.5 py-1.5 rounded-lg border border-amber-300 flex items-center gap-0.5">
+                    <span>排行</span>
+                    <span id="cloud-dot" class="w-1.5 h-1.5 rounded-full bg-amber-200 inline-block" title="雲端連線狀態"></span>
+                </button>
+                <button id="btn-mute" type="button" class="bg-red-700 text-white text-[11px] px-1.5 py-1 rounded-lg border border-red-400">🔊</button>
+            </div>
+        </header>
+
+        <!-- 紅底跑馬燈即時排行榜條 -->
+        <div class="bg-red-800 border-b-2 border-amber-500/70 py-1 overflow-hidden shrink-0 z-20">
+            <div id="marquee-track" class="marquee-track text-xs font-bold text-amber-200 gap-6 px-3"></div>
+        </div>
+
+        <!-- 低餘額投胎提示橫幅（資金 < $100 時自動顯示） -->
+        <div id="broke-banner" class="hidden bg-gradient-to-r from-rose-700 via-red-600 to-rose-700 px-3 py-2 border-b-2 border-amber-300 flex items-center justify-between gap-2 shrink-0 z-20">
+            <span class="text-[11px] font-black text-amber-100">💸 快沒錢啦！要直接投胎變回 $3,000 嗎？</span>
+            <button id="btn-reborn-banner" type="button" class="btn-gold px-2.5 py-1 rounded-lg text-[11px] shrink-0">🔄 投胎重開</button>
+        </div>
+
+        <!-- =======================================================
+             場景一：🏪 Q版彩券行櫃台 + 3D 玻璃展示櫃
+             ======================================================= -->
+        <main id="scene-counter" class="flex-1 flex flex-col justify-between min-h-0">
+            <div class="bg-gradient-to-b from-[#7f1d1d] via-[#5c120d] to-[#3d0b08] px-3 pt-2 pb-1 flex flex-col items-center shrink-0">
+                <div class="w-full flex items-center justify-between mb-1">
+                    <span class="text-lg">🏮</span>
+                    <div class="sign-3d px-4 py-0.5 rounded-xl">
+                        <span class="text-amber-200 font-black text-xs tracking-widest">好運彩券行</span>
+                    </div>
+                    <!-- 招財貓 SVG -->
+                    <svg viewBox="0 0 44 44" class="w-7 h-7 animate-wave drop-shadow">
+                        <circle cx="22" cy="24" r="14" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+                        <polygon points="11,15 15,5 20,12" fill="#f59e0b"/>
+                        <polygon points="33,15 29,5 24,12" fill="#f59e0b"/>
+                        <circle cx="17" cy="22" r="2" fill="#1c1917"/>
+                        <circle cx="27" cy="22" r="2" fill="#1c1917"/>
+                        <rect x="16" y="29" width="12" height="6" rx="2" fill="#dc2626"/>
+                    </svg>
+                </div>
+
+                <!-- 阿嬤對話氣泡 -->
+                <div class="relative bg-white text-stone-900 font-black text-xs px-3.5 py-2 rounded-2xl border-2 border-amber-400 shadow-lg max-w-[94%] text-center mb-1">
+                    <span id="granny-speech">歡迎光臨！點櫃子裡超擬真刮刮樂，或跟我買樂透運彩喔～</span>
+                    <div class="absolute left-1/2 -bottom-2 -translate-x-1/2 w-3 h-3 bg-white border-r-2 border-b-2 border-amber-400 rotate-45"></div>
+                </div>
+
+                <!-- Q版阿嬤 SVG -->
+                <div class="w-20 h-16 overflow-hidden flex items-end justify-center">
+                    <svg viewBox="0 0 120 100" class="w-full h-full">
+                        <path d="M20 100 C20 68, 100 68, 100 100 Z" fill="#b91c1c" stroke="#f59e0b" stroke-width="3"/>
+                        <path d="M46 72 L60 95 L74 72 Z" fill="#fef3c7"/>
+                        <circle cx="60" cy="46" r="26" fill="#fed7aa"/>
+                        <circle cx="40" cy="30" r="11" fill="#9ca3af"/>
+                        <circle cx="60" cy="20" r="13" fill="#9ca3af"/>
+                        <circle cx="80" cy="30" r="11" fill="#9ca3af"/>
+                        <circle cx="34" cy="42" r="8" fill="#9ca3af"/>
+                        <circle cx="86" cy="42" r="8" fill="#9ca3af"/>
+                        <circle cx="49" cy="45" r="8.5" fill="none" stroke="#451a03" stroke-width="2.4"/>
+                        <circle cx="71" cy="45" r="8.5" fill="none" stroke="#451a03" stroke-width="2.4"/>
+                        <line x1="57.5" y1="45" x2="62.5" y2="45" stroke="#451a03" stroke-width="2.4"/>
+                        <circle cx="39" cy="54" r="4" fill="#fb7185" opacity="0.5"/>
+                        <circle cx="81" cy="54" r="4" fill="#fb7185" opacity="0.5"/>
+                        <g id="face-smile">
+                            <circle cx="49" cy="45" r="2.6" fill="#1c1917"/>
+                            <circle cx="71" cy="45" r="2.6" fill="#1c1917"/>
+                            <path d="M51 57 Q60 65 69 57" fill="none" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round"/>
+                        </g>
+                        <g id="face-happy" class="hidden">
+                            <path d="M44 45 Q49 39 54 45" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M66 45 Q71 39 76 45" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M49 55 Q60 68 71 55 Z" fill="#ef4444" stroke="#7c2d12" stroke-width="2"/>
+                        </g>
+                        <g id="face-wow" class="hidden">
+                            <circle cx="49" cy="45" r="3.2" fill="#1c1917"/>
+                            <circle cx="71" cy="45" r="3.2" fill="#1c1917"/>
+                            <circle cx="60" cy="59" r="5" fill="#7c2d12"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- RPG 對話按鈕 -->
+                <div class="grid grid-cols-2 gap-1.5 w-full mt-1 mb-1">
+                    <button type="button" onclick="openTalk('lotto')" class="btn-dark py-1.5 rounded-xl text-[11px]">💬 我要買樂透</button>
+                    <button type="button" onclick="openTalk('sports')" class="btn-dark py-1.5 rounded-xl text-[11px]">💬 買運彩 (<span id="sp-pill-timer" class="text-emerald-400 tabular-nums">--:--</span>)</button>
+                </div>
+            </div>
+
+            <!-- 3D 玻璃展示櫃（2x3 六款厚疊實體感刮刮樂） -->
+            <div class="glass-showcase-3d flex-1 p-3 flex flex-col justify-center overflow-y-auto">
+                <div class="glass-glare absolute inset-0 z-10"></div>
+                <div id="glass-grid" class="grid grid-cols-2 gap-3.5 relative z-0 pb-2"></div>
+            </div>
+
+            <!-- 底部操作列 -->
+            <div class="bg-[#230b07] px-3 py-2.5 border-t-2 border-amber-500/70 shrink-0 grid grid-cols-2 gap-2">
+                <button id="btn-go-desk" type="button" class="btn-gold py-2.5 rounded-xl text-xs sm:text-sm relative">
+                    💻 我要去兌獎桌
+                    <span id="desk-badge" class="hidden absolute -top-2 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center border border-white">0</span>
+                </button>
+                <button id="btn-endless-toggle" type="button" class="btn-dark py-2.5 rounded-xl text-xs sm:text-sm">
+                    ♾️ 無盡賒帳：<span id="endless-status" class="text-amber-300">關</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- =======================================================
+             場景二：🪙 綠色立體刮獎墊（超擬真實體紙本刮刮樂）
+             ======================================================= -->
+        <main id="scene-mat" class="hidden flex-1 green-mat-bg p-3 flex flex-col justify-between relative overflow-y-auto">
+            <div class="flex items-center justify-between mb-2 shrink-0">
+                <div class="sticker-no-loan px-3 py-1 rounded-lg text-xs font-black tracking-wider">硬幣不外借</div>
+                <div class="bg-black/50 text-amber-200 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/50 tabular-nums">
+                    刮除進度：<span id="sc-pct">0%</span>
+                </div>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center justify-center my-1">
+                <div id="sc-card-3d" class="real-ticket-card w-full rounded-2xl overflow-hidden border-[3px] border-amber-200 bg-white"></div>
+                <div id="sc-banner" class="hidden mt-3 w-full text-center text-sm font-black py-2.5 rounded-xl shadow-lg"></div>
+            </div>
+
+            <div class="space-y-2 mt-2 shrink-0 pb-1">
+                <button id="btn-sc-reveal" type="button" class="btn-dark w-full py-2.5 rounded-xl text-sm">
+                    懶得刮，幫我刮開
+                </button>
+                <button id="btn-sc-to-desk" type="button" class="hidden btn-gold w-full py-3 rounded-xl text-base">
+                    拿給阿嬤兌獎
+                </button>
+            </div>
+        </main>
+
+        <!-- =======================================================
+             場景三：💻 木質兌獎桌（CRT 電腦 + 紅色雷射條碼掃描機）
+             ======================================================= -->
+        <main id="scene-desk" class="hidden flex-1 desk-wood-bg p-3 flex flex-col justify-between space-y-3 overflow-y-auto">
+            <div class="space-y-3">
+                <div class="bg-slate-700 p-2.5 rounded-2xl border-2 border-slate-500 shadow-2xl">
+                    <div id="crt-box" class="crt-screen rounded-xl p-3 min-h-[112px] flex flex-col justify-center">
+                        <div class="text-xs text-emerald-400/80">TAILOTTO-SCAN v8.0 [CLOUD SYNC]</div>
+                        <div id="crt-main" class="text-2xl leading-tight mt-0.5">請點選下方彩券放上掃描機</div>
+                        <div id="crt-sub" class="text-sm text-amber-300 mt-0.5">支援刮刮樂、樂透與整點開獎運彩</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 items-center">
+                    <div class="bg-black/30 rounded-2xl p-2 border border-amber-500/30 flex flex-col items-center">
+                        <svg viewBox="0 0 120 68" class="w-24 h-14">
+                            <ellipse cx="32" cy="52" rx="18" ry="7" fill="#b45309"/>
+                            <ellipse cx="32" cy="44" rx="18" ry="7" fill="#f59e0b" stroke="#fef08a"/>
+                            <ellipse cx="32" cy="36" rx="18" ry="7" fill="#fde047" stroke="#fef9c3"/>
+                            <ellipse cx="76" cy="56" rx="20" ry="8" fill="#b45309"/>
+                            <ellipse cx="76" cy="48" rx="20" ry="8" fill="#f59e0b" stroke="#fef08a"/>
+                            <ellipse cx="76" cy="40" rx="20" ry="8" fill="#b45309"/>
+                            <ellipse cx="76" cy="32" rx="20" ry="8" fill="#f59e0b" stroke="#fef08a"/>
+                            <ellipse cx="76" cy="24" rx="20" ry="8" fill="#fde047" stroke="#fef9c3"/>
+                            <text x="76" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#78350f">$</text>
+                        </svg>
+                        <div class="text-[11px] font-bold text-amber-200">幸運金幣堆</div>
+                    </div>
+                    <div id="scanner-box" class="relative h-20 bg-slate-800 rounded-2xl border-4 border-slate-600 flex flex-col items-center justify-center overflow-hidden">
+                        <div class="scanner-laser"></div>
+                        <span class="text-[11px] font-black text-slate-200 z-10">BARCODE SCANNER</span>
+                        <span class="text-[10px] text-red-400 font-bold z-10">紅外線感應區</span>
+                    </div>
+                </div>
+
+                <button id="btn-scan-all" type="button" class="btn-gold w-full py-2.5 rounded-xl text-sm">
+                    ⚡ 一鍵全部掃描兌獎
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="bg-black/35 rounded-2xl p-3 border border-amber-500/35">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-amber-300">🎟️ 桌上的待掃描彩券</span>
+                        <span id="desk-ready-count" class="text-[11px] bg-amber-400 text-red-950 font-black px-2 rounded-full">0</span>
+                    </div>
+                    <div id="desk-ready-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+                </div>
+
+                <div class="bg-black/35 rounded-2xl p-3 border border-emerald-500/35">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-emerald-300">⏳ 未開獎運彩（下期 <span id="desk-sp-timer" class="tabular-nums">--:--</span>）</span>
+                        <button id="btn-desk-settle" type="button" class="text-[10px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded">⚡ 立即開獎測試</button>
+                    </div>
+                    <div id="desk-pending-list" class="space-y-2 max-h-32 overflow-y-auto"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- RPG 對話 / 樂透 / 運彩彈窗 -->
+        <div id="modal-talk" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+            <div class="w-full rounded-3xl bg-gradient-to-b from-[#5c120d] to-[#230705] border-4 border-amber-400 p-4 shadow-2xl max-h-[90vh] overflow-y-auto space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-base font-black text-amber-300">💬 跟阿嬤點單</span>
+                    <button id="btn-close-talk" type="button" class="w-7 h-7 rounded-full bg-black/50 text-amber-200 font-bold">✕</button>
+                </div>
+                <div id="talk-speech" class="bg-white text-red-950 font-black text-xs sm:text-sm p-3 rounded-2xl border-2 border-amber-400"></div>
+                <div id="talk-body" class="space-y-2"></div>
+            </div>
+        </div>
+
+        <!-- 資訊彈窗（排行榜 / 帳本 / 玩法說明） -->
+        <div id="modal-info" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+            <div class="w-full rounded-3xl bg-gradient-to-b from-[#5c120d] to-[#230705] border-4 border-amber-400 p-4 shadow-2xl max-h-[88vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 id="info-title" class="text-lg font-black text-amber-300">資訊</h2>
+                    <button id="btn-close-info" type="button" class="w-7 h-7 rounded-full bg-black/50 text-amber-200 font-bold">✕</button>
+                </div>
+                <div id="info-body" class="space-y-2 text-xs sm:text-sm"></div>
+            </div>
+        </div>
+
+        <!-- 投胎確認彈窗（取代 confirm） -->
+        <div id="modal-reborn" class="hidden absolute inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#5c120d] to-[#1f0604] border-4 border-rose-400 p-5 shadow-2xl text-center space-y-3">
+                <div class="text-4xl">🔄</div>
+                <h3 class="text-xl font-black text-amber-300">確定要「投胎」重玩嗎？</h3>
+                <p class="text-xs text-amber-100/90 leading-relaxed">
+                    投胎後會清空目前手上的彩券與賒帳紀錄，資金直接重置為 <b class="text-amber-300">$3,000</b>！<br>
+                    （不用擔心，你已經登錄到雲端排行榜的最高紀錄會永久保留）
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                    <button id="btn-reborn-cancel" type="button" class="btn-dark py-2.5 rounded-xl text-sm">再撐一下</button>
+                    <button id="btn-reborn-confirm" type="button" class="btn-reborn py-2.5 rounded-xl text-sm">確定投胎！</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 拿 $10 台幣硬幣的 Q版手 -->
+        <div id="coin-hand" class="hidden">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle cx="26" cy="28" r="16" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+                <circle cx="26" cy="28" r="12" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="26" y="33" text-anchor="middle" font-size="12" font-weight="900" fill="#78350f">10</text>
+                <path d="M35 34 C46 28, 66 36, 86 58 L98 92 L62 96 L46 66 C34 54, 28 42, 35 34 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M32 42 Q42 36 48 48" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Toast 訊息 -->
+        <div id="toast-box" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+    </div>
+
+    <!-- 主程式（ES Module，整合 Firebase 即時雲端排行榜） -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /* =====================================================================
+         * 1. Web Audio API 音效系統
+         * ===================================================================== */
+        const SFX = {
+            ctx: null, muted: false,
+            init() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) this.ctx = new AC();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            },
+            tone(f, d, t = 'sine', v = 0.12, dl = 0) {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime + dl;
+                const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                o.type = t; o.frequency.setValueAtTime(f, now);
+                g.gain.setValueAtTime(v, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + d);
+                o.connect(g); g.connect(this.ctx.destination);
+                o.start(now); o.stop(now + d);
+            },
+            click() { this.init(); this.tone(540, 0.06, 'triangle', 0.08); },
+            print() { this.init(); [320, 380, 440].forEach((f, i) => this.tone(f, 0.04, 'square', 0.04, i * 0.05)); },
+            beep() { this.init(); this.tone(1480, 0.13, 'sine', 0.16); },
+            scratch() { if (!this.muted && this.ctx) this.tone(160 + Math.random() * 140, 0.025, 'sawtooth', 0.02); },
+            coin() { this.init(); this.tone(987, 0.12, 'sine', 0.15, 0); this.tone(1318, 0.25, 'sine', 0.16, 0.08); },
+            fanfare() { this.init(); [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.18, 'triangle', 0.14, i * 0.09)); },
+            lose() { this.init(); this.tone(220, 0.18, 'triangle', 0.12, 0); this.tone(165, 0.25, 'triangle', 0.12, 0.1); }
+        };
+
+        /* =====================================================================
+         * 2. 日期與固定 10 分鐘整點期數工具（永遠對齊系統時間 Date.now()）
+         * ===================================================================== */
+        const INTERVAL_MS = 10 * 60 * 1000;
+        const todayKey = () => {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        };
+        // 根據系統現在時間算出今日第幾期（00:00~00:10 為第 1 期，全體玩家永遠一致）
+        const getCurrentSlot = (now = Date.now()) => {
+            const slotId = Math.floor(now / INTERVAL_MS);
+            const nextDrawTime = (slotId + 1) * INTERVAL_MS;
+            const d = new Date(now);
+            const roundOfDay = d.getHours() * 6 + Math.floor(d.getMinutes() / 10) + 1;
+            const hh = String(new Date(nextDrawTime).getHours()).padStart(2, '0');
+            const mm = String(new Date(nextDrawTime).getMinutes()).padStart(2, '0');
+            return { slotId, nextDrawTime, roundOfDay, nextLabel: `${hh}:${mm}` };
+        };
+        const makeSerial = () => {
+            const d = todayKey().replace(/-/g, '');
+            const n = String(1 + Math.floor(Math.random() * 999)).padStart(3, '0');
+            return `NO. ${d}-${n}`;
+        };
+
+        /* =====================================================================
+         * 3. 遊戲狀態（記憶體管理）與保底 NPC 排行榜
+         * ===================================================================== */
+        const NPC_DEFAULTS = [
+            { id: 'npc_beigang', name: '北港阿輝', score: 235700, isNpc: true },
+            { id: 'npc_huwei', name: '虎尾財神爺', score: 128000, isNpc: true },
+            { id: 'npc_dad', name: '你爸爸', score: 68400, isNpc: true }
+        ];
+
+        let state = {
+            cash: 3000,
+            debt: 0,
+            endless: false,
+            bestCash: 3000,
+            bestDate: todayKey(),
+            playerName: '',
+            tickets: [],
+            ledger: [],
+            lastCheckedSlot: getCurrentSlot().slotId
+        };
+
+        let cloudReady = false;
+        let cloudPlayers = [];
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'lucky-lottery-cloud';
+
+        // 啟動雲端連線並即時監聽排行榜（遵循嚴格路徑與 Auth 先行原則）
+        async function initCloud() {
+            const dot = document.getElementById('cloud-dot');
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 inline-block';
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                cloudReady = true;
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shadow-[0_0_6px_#34d399]';
+
+                // 監聽公共排行榜集合，於前端過濾今日日期與排序（避免複合索引）
+                const lbRef = collection(db, 'artifacts', appId, 'public', 'data', 'daily_leaderboard');
+                onSnapshot(lbRef, (snap) => {
+                    const tKey = todayKey();
+                    const rows = [];
+                    snap.forEach((docSnap) => {
+                        const d = docSnap.data();
+                        if (d && d.date === tKey && typeof d.score === 'number') {
+                            rows.push({ id: docSnap.id, name: d.name || '無名乖孫', score: d.score, isNpc: false });
+                        }
+                    });
+                    cloudPlayers = rows;
+                    renderMarquee();
+                }, (err) => {
+                    console.warn('排行榜即時監聽錯誤：', err);
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-red-400 inline-block';
+                });
+            } catch (err) {
+                console.warn('雲端初始化失敗，切換為本機展示模式：', err);
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 inline-block';
+            }
+        }
+
+        // 上傳/更新玩家今日最高資產到雲端
+        async function syncScoreToCloud(silent = false) {
+            if (!state.playerName) return;
+            if (!cloudReady || !currentUser || !db) {
+                if (!silent) toast('目前為單機預覽模式，成績已暫存於畫面！');
+                return;
+            }
+            try {
+                const tKey = todayKey();
+                const docId = `${tKey}_${currentUser.uid}`;
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'daily_leaderboard', docId);
+                await setDoc(docRef, {
+                    uid: currentUser.uid,
+                    date: tKey,
+                    name: state.playerName,
+                    score: state.bestCash,
+                    updatedAt: Date.now()
+                }, { merge: true });
+                if (!silent) toast(`已同步 $${state.bestCash.toLocaleString()} 至雲端排行榜！`, 'bg-emerald-400 text-emerald-950');
+            } catch (err) {
+                console.warn('同步分數失敗：', err);
+                if (!silent) toast('雲端同步失敗，請稍後再試', 'bg-red-600 text-white');
+            }
+        }
+
+        // 合併 NPC 保底角色與真實雲端玩家，依金額高到低排序
+        function getMergedLeaderboard() {
+            const map = new Map();
+            NPC_DEFAULTS.forEach(n => map.set(n.id, n));
+            cloudPlayers.forEach(p => map.set(p.id, p));
+            // 若尚未連上雲端但玩家已取暱稱，也在榜上顯示自己
+            if (!cloudReady && state.playerName) {
+                map.set('local_me', { id: 'local_me', name: state.playerName, score: state.bestCash, isNpc: false });
+            }
+            return [...map.values()].sort((a, b) => b.score - a.score);
+        }
+
+        function logLedger(text, amount) {
+            const d = new Date();
+            const hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
+            state.ledger.unshift({ time: `${hh}:${mm}`, text, amount });
+            if (state.ledger.length > 40) state.ledger.pop();
+        }
+
+        function saveState() {
+            // 跨午夜自動刷新今日最高紀錄
+            if (state.bestDate !== todayKey()) {
+                state.bestDate = todayKey();
+                state.bestCash = state.cash;
+            }
+            if (state.cash > state.bestCash) {
+                state.bestCash = state.cash;
+                if (state.playerName) {
+                    toast(`🎉 破今日紀錄！$${state.bestCash.toLocaleString()} 已同步榜單`, 'bg-amber-300 text-red-950');
+                    syncScoreToCloud(true);
+                }
+            }
+            updateHUD();
+        }
+
+        function toast(msg, cls = 'bg-amber-400 text-red-950') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = `${cls} px-3.5 py-2 rounded-xl text-xs font-black shadow-xl transition-all duration-300`;
+            el.textContent = msg; box.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2300);
+        }
+
+        function grannySay(t, face = 'smile') {
+            document.getElementById('granny-speech').textContent = t;
+            document.getElementById('face-smile').classList.toggle('hidden', face !== 'smile');
+            document.getElementById('face-happy').classList.toggle('hidden', face !== 'happy');
+            document.getElementById('face-wow').classList.toggle('hidden', face !== 'wow');
+        }
+
+        function canAfford(cost) {
+            if (state.cash >= cost) return true;
+            if (state.endless) {
+                const borrow = cost - state.cash;
+                state.debt += borrow; state.cash += borrow;
+                logLedger('向阿嬤賒帳', borrow);
+                grannySay('錢不夠先欠著，阿嬤有記帳喔！', 'wow');
+                toast(`向阿嬤賒帳 $${borrow.toLocaleString()}！`, 'bg-orange-400 text-red-950');
+                saveState(); return true;
+            }
+            SFX.lose();
+            grannySay('乖孫，錢不夠囉！可以點「🔄投胎」變回 $3,000，或開無盡賒帳！', 'wow');
+            toast('現金不足！', 'bg-red-600 text-white');
+            return false;
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-cash').textContent = state.cash.toLocaleString();
+            document.getElementById('endless-status').textContent = state.endless ? '開' : '關';
+            const ready = state.tickets.filter(t => t.status === 'ready').length;
+            const b = document.getElementById('desk-badge');
+            b.textContent = ready; b.classList.toggle('hidden', ready === 0);
+            document.getElementById('desk-ready-count').textContent = ready;
+            // 低於 $100 顯示投胎提示橫幅
+            const pendingCount = state.tickets.filter(t => t.status === 'pending_sport').length;
+            const isBroke = state.cash < 100 && ready === 0 && pendingCount === 0 && !state.endless;
+            document.getElementById('broke-banner').classList.toggle('hidden', !isBroke);
+            renderMarquee();
+        }
+
+        function renderMarquee() {
+            const top = getMergedLeaderboard().slice(0, 5);
+            const str = top.map((e, i) => `<span>${i + 1}. ${e.name} $${e.score.toLocaleString()}</span>`).join('<span>・</span>');
+            document.getElementById('marquee-track').innerHTML = `${str}<span>｜今日雲端即時榜 (${todayKey()})｜</span>${str}`;
+        }
+
+        /* =====================================================================
+         * 4. 場景切換與投胎重開流程
+         * ===================================================================== */
+        const sCounter = document.getElementById('scene-counter');
+        const sMat = document.getElementById('scene-mat');
+        const sDesk = document.getElementById('scene-desk');
+        const btnBack = document.getElementById('btn-back');
+        const coinHand = document.getElementById('coin-hand');
+        const modalReborn = document.getElementById('modal-reborn');
+
+        function showScene(name) {
+            sCounter.classList.toggle('hidden', name !== 'counter');
+            sMat.classList.toggle('hidden', name !== 'mat');
+            sDesk.classList.toggle('hidden', name !== 'desk');
+            btnBack.classList.toggle('hidden', name === 'counter');
+            coinHand.classList.add('hidden');
+            if (name === 'desk') renderDesk();
+        }
+        btnBack.onclick = () => { SFX.click(); showScene('counter'); };
+        document.getElementById('btn-go-desk').onclick = () => { SFX.click(); showScene('desk'); };
+        document.getElementById('btn-endless-toggle').onclick = () => {
+            SFX.click(); state.endless = !state.endless; saveState();
+            toast(state.endless ? '已開啟無盡賒帳模式！' : '已關閉無盡模式');
+        };
+
+        // 投胎按鈕事件
+        const openRebornModal = () => { SFX.click(); modalReborn.classList.remove('hidden'); };
+        document.getElementById('btn-reborn-top').onclick = openRebornModal;
+        document.getElementById('btn-reborn-banner').onclick = openRebornModal;
+        document.getElementById('btn-reborn-cancel').onclick = () => modalReborn.classList.add('hidden');
+        document.getElementById('btn-reborn-confirm').onclick = () => {
+            modalReborn.classList.add('hidden');
+            state.cash = 3000;
+            state.debt = 0;
+            state.tickets = [];
+            state.ledger = [{ time: new Date().toTimeString().slice(0, 5), text: '投胎轉生重新做人', amount: 3000 }];
+            saveState();
+            showScene('counter');
+            SFX.fanfare();
+            grannySay('轉生成功！阿嬤又給妳 $3,000 本金，這次要好好刮喔！', 'happy');
+            toast('🔄 投胎成功！資金已重置為 $3,000', 'bg-rose-500 text-white');
+        };
+
+        /* =====================================================================
+         * 5. 超擬真台灣彩券實體刮刮樂系統
+         * ===================================================================== */
+        const CARDS = [
+            {
+                price: 100, name: '夜市吃到飽', top: '頭獎 5 萬', grad: 'from-red-600 via-orange-600 to-amber-600',
+                rule: '刮出「🍗 雞排」即得該格獎金！',
+                svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="38" y="4" width="44" height="36" rx="8" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><text x="60" y="29" text-anchor="middle" font-size="18">🍗</text></svg>`
+            },
+            {
+                price: 200, name: '招財進寶', top: '頭獎 20 萬', grad: 'from-rose-700 via-red-700 to-amber-600',
+                rule: '比大小：您的數字 ＞ 莊家數字 即得該行獎金',
+                svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><circle cx="60" cy="24" r="15" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/><polygon points="47,13 52,3 57,11" fill="#fbbf24"/><polygon points="73,13 68,3 63,11" fill="#fbbf24"/><circle cx="53" cy="22" r="2" fill="#1c1917"/><circle cx="67" cy="22" r="2" fill="#1c1917"/></svg>`
+            },
+            {
+                price: 300, name: '金龍獻瑞', top: '頭獎 30 萬', grad: 'from-slate-900 via-indigo-950 to-amber-700',
+                rule: '刮出 3 個相同符號即得對應獎金！',
+                svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><path d="M22 32 Q45 6 68 26 T100 16" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="16" r="6" fill="#ef4444" stroke="#fde047" stroke-width="2"/></svg>`
+            },
+            {
+                price: 500, name: '五路財神', top: '頭獎 100 萬', grad: 'from-red-800 via-rose-900 to-emerald-800',
+                rule: '您的號碼對中任一「幸運號碼」即得下方獎金！',
+                svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="36" y="5" width="48" height="10" rx="3" fill="#fbbf24"/><circle cx="60" cy="27" r="13" fill="#fed7aa"/><text x="60" y="13" text-anchor="middle" font-size="7" font-weight="900" fill="#7f1d1d">財</text></svg>`
+            },
+            {
+                price: 1000, name: '千萬大紅包', top: '頭獎 1,000 萬', grad: 'from-red-800 via-rose-950 to-amber-700',
+                rule: '對中幸運號得獎金，再乘「加倍幸運區」倍數！',
+                svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="42" y="3" width="36" height="38" rx="4" fill="#dc2626" stroke="#fde047" stroke-width="2"/><circle cx="60" cy="21" r="7" fill="#fbbf24"/><text x="60" y="24" text-anchor="middle" font-size="8" font-weight="900" fill="#7f1d1d">發</text></svg>`
+            },
+            {
+                price: 2000, name: '1億買透天', top: '頭獎 1 億', grad: 'from-neutral-900 via-red-950 to-amber-700',
+                rule: '五大獨立遊戲區：對號＋比大小＋3同＋金鑰匙＋超級紅包',
+                svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><text x="36" y="32" font-size="22">🏠</text><text x="66" y="32" font-size="20">🔑</text></svg>`
+            }
+        ];
+
+        document.getElementById('glass-grid').innerHTML = CARDS.map(c => `
+            <button type="button" onclick="openScratch(${c.price})" class="ticket-3d-stack rounded-xl overflow-hidden bg-gradient-to-br ${c.grad} border-2 border-amber-200/90 text-left">
+                <div class="p-2 pb-1">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[11px] font-black text-amber-100 truncate">${c.name}</span>
+                        <span class="text-[10px] font-black bg-amber-300 text-red-950 px-1.5 rounded shrink-0">$${c.price}</span>
+                    </div>
+                    <div class="mt-0.5">${c.svg}</div>
+                    <div class="text-[9px] text-amber-200/90 text-right font-bold">${c.top}</div>
+                </div>
+            </button>
+        `).join('');
+
+        const randomPick = (n, max) => {
+            const s = new Set(); while (s.size < n) s.add(1 + Math.floor(Math.random() * max));
+            return [...s].sort((a, b) => a - b);
+        };
+
+        function foilBox(innerHTML, cls = '', label = '刮開', shape = 'rounded-xl') {
+            return `
+                <div class="foil-zone ${shape} ${cls}">
+                    <div class="w-full h-full flex flex-col items-center justify-center p-1 leading-tight">${innerHTML}</div>
+                    <canvas class="foil-canvas" data-label="${label}"></canvas>
+                </div>`;
+        }
+
+        function ticketFooter(serial) {
+            return `
+                <div class="bg-white text-stone-900 px-3 py-2 border-t-2 border-dashed border-stone-300 flex items-center justify-between gap-3">
+                    <div class="flex-1">
+                        <div class="barcode-stripes rounded-sm w-full"></div>
+                        <div class="text-[9px] text-stone-500 font-bold mt-0.5 tracking-wide">請勿刮傷條碼 • 祝您幸運中大獎</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-[9px] font-bold text-stone-400">彩券序號</div>
+                        <div class="text-[10px] font-black text-stone-800 tabular-nums">${serial}</div>
+                    </div>
+                </div>`;
+        }
+
+        let curSc = { card: null, prize: 0, done: false, sent: false };
+        let foilList = [];
+
+        function buildRealTicket(card) {
+            const p = card.price;
+            const serial = makeSerial();
+            let total = 0;
+            let content = '';
+
+            const header = (emoji) => `
+                <div class="flex items-center justify-between px-3 pt-2.5 pb-1.5 relative z-10">
+                    <div class="price-seal w-12 h-12 rounded-full flex flex-col items-center justify-center text-red-950 font-black leading-none shrink-0">
+                        <span class="text-[8px]">NT$</span>
+                        <span class="text-xs">${p.toLocaleString()}</span>
+                    </div>
+                    <div class="text-center px-1">
+                        <div class="metallic-title text-2xl font-black tracking-wider leading-none">${emoji} ${card.name}</div>
+                        <div class="ribbon-banner inline-block text-amber-100 text-[10px] font-black px-2.5 py-0.5 rounded-full mt-1">${card.top}</div>
+                    </div>
+                    <div class="text-[9px] font-black text-amber-200/90 text-right leading-tight shrink-0">台灣<br>好運<br>彩券</div>
+                </div>`;
+
+            if (p === 100) {
+                const others = ['🍢 串燒', '🥤 珍奶', '🦪 蚵仔煎', '🍡 湯圓', '🌭 大腸包小腸'];
+                const cells = Array.from({ length: 6 }, () => {
+                    const win = Math.random() < 0.25;
+                    const food = win ? '🍗 雞排' : others[Math.floor(Math.random() * others.length)];
+                    const amt = [100, 200, 500, 1000][Math.floor(Math.random() * 4)];
+                    if (win) total += amt;
+                    return foilBox(
+                        `<span class="text-sm font-black ${win ? 'text-red-600' : 'text-stone-700'}">${food}</span><span class="text-xs font-black text-amber-800 mt-0.5">$${amt}</span>`,
+                        'h-20 bg-amber-50 border-2 border-red-400', '刮開'
+                    );
+                }).join('');
+                content = `
+                    <div class="watermark-layer" style="background:linear-gradient(180deg,#dc2626,#ea580c,#b45309)">
+                        ${header('🏮')}
+                        <div class="px-3 pb-2.5 space-y-2">
+                            <div class="text-center text-[11px] font-black text-amber-100 bg-black/30 rounded-lg py-1 border border-amber-300/40">${card.rule}</div>
+                            <div class="bg-amber-100/95 p-2 rounded-xl border-2 border-dashed border-amber-400 grid grid-cols-3 gap-2">${cells}</div>
+                        </div>
+                        ${ticketFooter(serial)}
+                    </div>`;
+            } else if (p === 200) {
+                const rows = Array.from({ length: 4 }, () => {
+                    const y = 1 + Math.floor(Math.random() * 25), g = 1 + Math.floor(Math.random() * 25);
+                    const amt = [200, 400, 500, 1000][Math.floor(Math.random() * 4)];
+                    if (y > g) total += amt;
+                    return `
+                        <div class="flex items-center gap-1.5 bg-amber-50/95 rounded-xl p-1.5 border border-amber-400">
+                            ${foilBox(`<span class="text-[9px] text-blue-700 font-bold">您的數字</span><span class="text-base font-black text-blue-900">${y}</span>`, 'flex-1 h-12 bg-sky-50 border border-sky-300', '刮開', 'rounded-lg')}
+                            <span class="text-[10px] font-black bg-red-600 text-amber-200 px-1.5 py-0.5 rounded-full">VS</span>
+                            ${foilBox(`<span class="text-[9px] text-rose-700 font-bold">莊家數字</span><span class="text-base font-black text-rose-900">${g}</span>`, 'flex-1 h-12 bg-rose-50 border border-rose-300', '刮開', 'rounded-lg')}
+                            ${foilBox(`<span class="text-[9px] text-amber-700 font-bold">獎金區</span><span class="text-xs font-black text-red-700">$${amt}</span>`, 'w-16 h-12 bg-yellow-100 border border-amber-500 shrink-0', 'NT$', 'rounded-lg')}
+                        </div>`;
+                }).join('');
+                content = `
+                    <div class="watermark-layer" style="background:linear-gradient(180deg,#881337,#b91c1c,#b45309)">
+                        ${header('🐱')}
+                        <div class="px-3 pb-2.5 space-y-1.5">
+                            <div class="text-center text-[11px] font-black text-amber-100 bg-black/30 rounded-lg py-1 border border-amber-300/40">${card.rule}</div>
+                            <div class="space-y-1.5">${rows}</div>
+                        </div>
+                        ${ticketFooter(serial)}
+                    </div>`;
+            } else if (p === 300) {
+                const syms = ['🐲', '🏮', '💰', '💎', '🔥'];
+                const picked = Array.from({ length: 9 }, () => syms[Math.floor(Math.random() * syms.length)]);
+                if (Math.random() < 0.45) {
+                    const ws = syms[Math.floor(Math.random() * syms.length)];
+                    picked[0] = ws; picked[4] = ws; picked[8] = ws;
+                }
+                picked.sort(() => Math.random() - 0.5);
+                const cnt = {}; picked.forEach(s => cnt[s] = (cnt[s] || 0) + 1);
+                const pMap = { '🐲': 3000, '🏮': 600, '💰': 1000, '💎': 500, '🔥': 300 };
+                Object.keys(cnt).forEach(k => { if (cnt[k] >= 3) total += pMap[k]; });
+                const cells = picked.map(s => foilBox(
+                    `<span class="text-2xl">${s}</span><span class="text-[10px] font-black text-red-800">$${pMap[s]}</span>`,
+                    'h-16 bg-amber-50 border-2 border-amber-400', '?'
+                )).join('');
+                content = `
+                    <div class="watermark-layer" style="background:linear-gradient(180deg,#0f172a,#1e1b4b,#78350f)">
+                        ${header('🐉')}
+                        <div class="px-3 pb-2.5 space-y-2">
+                            <div class="text-center text-[11px] font-black text-amber-200 bg-black/40 rounded-lg py-1 border border-amber-400/50">${card.rule}</div>
+                            <div class="bg-amber-950/60 p-2 rounded-xl border-2 border-dashed border-amber-400 grid grid-cols-3 gap-2">${cells}</div>
+                        </div>
+                        ${ticketFooter(serial)}
+                    </div>`;
+            } else if (p === 500) {
+                const lucky = randomPick(2, 25);
+                const mine = Array.from({ length: 6 }, () => {
+                    const n = 1 + Math.floor(Math.random() * 25), amt = [500, 1000, 2000][Math.floor(Math.random() * 3)];
+                    if (lucky.includes(n)) total += amt; return { n, amt };
+                });
+                content = `
+                    <div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#881337,#065f46)">
+                        ${header('🧧')}
+                        <div class="px-3 pb-2.5 space-y-2">
+                            <div class="text-center text-[11px] font-black text-amber-100 bg-black/35 rounded-lg py-1">${card.rule}</div>
+                            <div class="bg-amber-100/95 rounded-xl p-2 border-2 border-amber-400 flex items-center justify-around">
+                                <span class="text-xs font-black text-red-900">幸運號碼</span>
+                                ${lucky.map(num => foilBox(`<span class="text-lg font-black text-red-700">${num}</span>`, 'w-14 h-14 bg-white border-2 border-red-500', '幸運', 'rounded-full')).join('')}
+                            </div>
+                            <div class="bg-amber-50/95 rounded-xl p-2 border-2 border-dashed border-amber-400">
+                                <div class="text-[10px] font-black text-red-900 text-center mb-1">▼ 您的號碼 ▼</div>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    ${mine.map(m => foilBox(`<span class="text-base font-black text-stone-900">${m.n}</span><span class="text-[11px] font-black text-red-700">$${m.amt}</span>`, 'h-16 bg-white border-2 border-amber-400', '刮開')).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        ${ticketFooter(serial)}
+                    </div>`;
+            } else if (p === 1000) {
+                const lucky = randomPick(3, 30);
+                const mults = [1, 1, 2, 5];
+                const mult = mults[Math.floor(Math.random() * mults.length)];
+                let baseSum = 0;
+                const mine = Array.from({ length: 8 }, () => {
+                    const n = 1 + Math.floor(Math.random() * 30), amt = [500, 1000, 2000][Math.floor(Math.random() * 3)];
+                    if (lucky.includes(n)) baseSum += amt; return { n, amt };
+                });
+                total = baseSum * mult;
+                content = `
+                    <div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#4c0519,#92400e)">
+                        ${header('💰')}
+                        <div class="px-3 pb-2 space-y-2">
+                            <div class="text-center text-[10px] font-black text-amber-100 bg-black/40 rounded-lg py-1">${card.rule}</div>
+                            <div class="flex items-center justify-between gap-2 bg-red-950/70 p-2 rounded-xl border-2 border-amber-400">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-black text-amber-200 leading-tight">幸運<br>號碼</span>
+                                    ${lucky.map(n => foilBox(`<span class="text-sm font-black text-red-800">${n}</span>`, 'w-11 h-11 bg-amber-100 border-2 border-amber-400', '?', 'rounded-full')).join('')}
+                                </div>
+                                ${foilBox(`<span class="text-[8px] font-black text-red-900">加倍幸運區</span><span class="text-base font-black text-red-700">${mult}X</span>`, 'w-20 h-11 bg-yellow-200 border-2 border-red-500', '倍數', 'rounded-lg')}
+                            </div>
+                            <div class="bg-amber-50/95 rounded-xl p-2 border-2 border-dashed border-amber-400">
+                                <div class="text-[10px] font-black text-red-900 text-center mb-1">▼ 您的號碼 ▼</div>
+                                <div class="grid grid-cols-4 gap-1.5">
+                                    ${mine.map(m => foilBox(`<span class="text-sm font-black text-stone-900">${m.n}</span><span class="text-[10px] font-black text-red-700">$${m.amt}</span>`, 'h-14 bg-white border border-red-300', '刮開', 'rounded-lg')).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        ${ticketFooter(serial)}
+                    </div>`;
+            } else {
+                const lucky = randomPick(2, 30);
+                const mine = Array.from({ length: 4 }, () => {
+                    const n = 1 + Math.floor(Math.random() * 30), a = [1000, 2000, 5000][Math.floor(Math.random() * 3)];
+                    if (lucky.includes(n)) total += a; return { n, a };
+                });
+                const duels = Array.from({ length: 2 }, () => {
+                    const y = 1 + Math.floor(Math.random() * 20), g = 1 + Math.floor(Math.random() * 20);
+                    if (y > g) total += 2000; return { y, g };
+                });
+                const t3 = Array.from({ length: 3 }, () => [1000, 2000, 5000][Math.floor(Math.random() * 3)]);
+                if (t3[0] === t3[1] && t3[1] === t3[2]) total += t3[0];
+                const charms = ['🔑', '🚗', '謝謝', '銘謝'].sort(() => Math.random() - 0.5).slice(0, 3);
+                if (charms.includes('🔑')) total += 5000;
+                const bonus = Math.random() < 0.35 ? 2000 : 0;
+                total += bonus;
+
+                content = `
+                    <div class="watermark-layer" style="background:linear-gradient(180deg,#1c1917,#450a0a,#78350f)">
+                        ${header('🏠')}
+                        <div class="px-2.5 pb-2 space-y-1.5 text-[11px]">
+                            <div class="bg-sky-100 text-sky-950 rounded-xl p-1.5 border border-sky-400">
+                                <div class="font-black text-[10px] mb-1">Zone A：對幸運號碼（中一碼得下方獎金）</div>
+                                <div class="grid grid-cols-6 gap-1">
+                                    ${lucky.map(n => foilBox(`<span class="text-[8px] font-bold">幸</span><span class="text-xs font-black text-red-700">${n}</span>`, 'h-10 bg-yellow-200 border border-red-500', '幸', 'rounded-full')).join('')}
+                                    ${mine.map(m => foilBox(`<span class="text-xs font-black">${m.n}</span><span class="text-[8px] text-red-700 font-bold">$${m.a}</span>`, 'h-10 bg-white border border-sky-400', '?', 'rounded-lg')).join('')}
+                                </div>
+                            </div>
+                            <div class="bg-orange-100 text-orange-950 rounded-xl p-1.5 border border-orange-400 space-y-1">
+                                <div class="font-black text-[10px]">Zone B：比大小（您的數字 ＞ 莊家 得 $2,000）</div>
+                                ${duels.map(d => `<div class="flex items-center gap-1">${foilBox(`<span class="text-xs font-black text-blue-800">您 ${d.y}</span>`, 'flex-1 h-8 bg-white border border-orange-300', '您', 'rounded-lg')}<span class="text-[9px] font-black text-red-700">VS</span>${foilBox(`<span class="text-xs font-black text-rose-800">莊 ${d.g}</span>`, 'flex-1 h-8 bg-white border border-orange-300', '莊', 'rounded-lg')}</div>`).join('')}
+                            </div>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <div class="bg-emerald-100 text-emerald-950 rounded-xl p-1.5 border border-emerald-400">
+                                    <div class="font-black text-[10px] mb-1">Zone C：3相同金額</div>
+                                    <div class="grid grid-cols-3 gap-1">${t3.map(v => foilBox(`<span class="text-[9px] font-black">$${v}</span>`, 'h-9 bg-white border border-emerald-400', '$', 'rounded-md')).join('')}</div>
+                                </div>
+                                <div class="bg-purple-100 text-purple-950 rounded-xl p-1.5 border border-purple-400">
+                                    <div class="font-black text-[10px] mb-1">Zone D：🔑得$5,000</div>
+                                    <div class="grid grid-cols-3 gap-1">${charms.map(c => foilBox(`<span class="text-xs font-black">${c}</span>`, 'h-9 bg-white border border-purple-400', '?', 'rounded-md')).join('')}</div>
+                                </div>
+                            </div>
+                            <div class="bg-red-100 text-red-950 rounded-xl p-1.5 border-2 border-amber-400 flex items-center justify-between gap-2">
+                                <span class="font-black text-[10px]">Zone E：超級紅包加碼區</span>
+                                ${foilBox(`<span class="text-xs font-black text-red-700">${bonus > 0 ? '🎁 中 $2,000' : '銘謝惠顧'}</span>`, 'w-32 h-9 bg-yellow-100 border border-red-400', '刮開確認', 'rounded-lg')}
+                            </div>
+                        </div>
+                        ${ticketFooter(serial)}
+                    </div>`;
+            }
+            return { content, total };
+        }
+
+        function initFoilCanvases() {
+            foilList = [];
+            document.querySelectorAll('#sc-card-3d .foil-canvas').forEach(cv => {
+                const r = cv.parentElement.getBoundingClientRect();
+                cv.width = Math.max(24, Math.round(r.width));
+                cv.height = Math.max(24, Math.round(r.height));
+                const ctx = cv.getContext('2d');
+                const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+                g.addColorStop(0, '#94a3b8'); g.addColorStop(0.35, '#e2e8f0');
+                g.addColorStop(0.55, '#94a3b8'); g.addColorStop(0.85, '#cbd5e1'); g.addColorStop(1, '#64748b');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, cv.width, cv.height);
+                for (let i = 0; i < Math.min(80, cv.width * 0.9); i++) {
+                    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.4)' : 'rgba(51,65,85,0.22)';
+                    ctx.fillRect(Math.random() * cv.width, Math.random() * cv.height, 1.5, 1.5);
+                }
+                const label = cv.dataset.label || '';
+                if (label) {
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = `900 ${Math.min(12, Math.max(8, Math.round(cv.height * 0.28)))}px "Noto Sans TC", sans-serif`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(label, cv.width / 2, cv.height / 2);
+                }
+                foilList.push({ cv, ctx, pct: 0, cleared: false });
+            });
+        }
+
+        function updateTotalPct() {
+            if (!foilList.length) return;
+            const avg = Math.round(foilList.reduce((a, f) => a + (f.cleared ? 100 : f.pct), 0) / foilList.length);
+            document.getElementById('sc-pct').textContent = `${avg}%`;
+            if (avg >= 78 && !curSc.done) finishScratch();
+        }
+
+        function spawnCrumbs(clientX, clientY) {
+            for (let i = 0; i < 3; i++) {
+                const el = document.createElement('div');
+                el.className = 'silver-crumb';
+                const sz = 3 + Math.random() * 4;
+                el.style.width = `${sz}px`; el.style.height = `${sz}px`;
+                el.style.left = `${clientX + (Math.random() - 0.5) * 14}px`;
+                el.style.top = `${clientY + (Math.random() - 0.5) * 10}px`;
+                document.body.appendChild(el);
+                el.animate([
+                    { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${(Math.random()-0.5)*36}px, ${40+Math.random()*50}px) rotate(220deg)`, opacity: 0 }
+                ], { duration: 420 + Math.random() * 180, easing: 'ease-out' }).onfinish = () => el.remove();
+            }
+        }
+
+        let isPointerDown = false;
+        const scCard3d = document.getElementById('sc-card-3d');
+
+        function handleScratchMove(clientX, clientY) {
+            if (sMat.classList.contains('hidden')) return;
+            coinHand.classList.remove('hidden');
+            coinHand.style.left = `${clientX}px`; coinHand.style.top = `${clientY}px`;
+
+            const cr = scCard3d.getBoundingClientRect();
+            const rx = ((clientY - cr.top) / cr.height - 0.5) * -5;
+            const ry = ((clientX - cr.left) / cr.width - 0.5) * 5;
+            scCard3d.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+            if (curSc.done) return;
+            let hit = false;
+            foilList.forEach(f => {
+                if (f.cleared) return;
+                const r = f.cv.getBoundingClientRect();
+                if (clientX >= r.left - 14 && clientX <= r.right + 14 && clientY >= r.top - 14 && clientY <= r.bottom + 14) {
+                    const lx = (clientX - r.left) * (f.cv.width / r.width);
+                    const ly = (clientY - r.top) * (f.cv.height / r.height);
+                    f.ctx.globalCompositeOperation = 'destination-out';
+                    f.ctx.beginPath();
+                    f.ctx.arc(lx, ly, Math.max(16, Math.min(f.cv.width, f.cv.height) * 0.44), 0, Math.PI * 2);
+                    f.ctx.fill();
+                    hit = true;
+                    const data = f.ctx.getImageData(0, 0, f.cv.width, f.cv.height).data;
+                    let clr = 0, tot = 0;
+                    for (let i = 3; i < data.length; i += 24) { tot++; if (data[i] === 0) clr++; }
+                    f.pct = Math.round((clr / tot) * 100);
+                    if (f.pct > 55) { f.cleared = true; f.ctx.clearRect(0, 0, f.cv.width, f.cv.height); }
+                }
+            });
+            if (hit) { SFX.scratch(); spawnCrumbs(clientX, clientY); updateTotalPct(); }
+        }
+
+        sMat.addEventListener('pointerdown', e => {
+            if (e.target.closest('button')) return;
+            isPointerDown = true; handleScratchMove(e.clientX, e.clientY);
+        });
+        window.addEventListener('pointermove', e => { if (isPointerDown) handleScratchMove(e.clientX, e.clientY); });
+        window.addEventListener('pointerup', () => { isPointerDown = false; coinHand.classList.add('hidden'); scCard3d.style.transform = ''; });
+
+        window.openScratch = function(price) {
+            if (!canAfford(price)) return;
+            const card = CARDS.find(c => c.price === price);
+            state.cash -= price;
+            logLedger(`買《${card.name}》`, -price);
+            saveState(); SFX.print();
+
+            const built = buildRealTicket(card);
+            curSc = { card, prize: built.total, done: false, sent: false };
+            scCard3d.innerHTML = built.content;
+            document.getElementById('sc-pct').textContent = '0%';
+            document.getElementById('sc-banner').classList.add('hidden');
+            document.getElementById('btn-sc-reveal').classList.remove('hidden');
+            document.getElementById('btn-sc-to-desk').classList.add('hidden');
+
+            showScene('mat');
+            requestAnimationFrame(() => setTimeout(initFoilCanvases, 30));
+        };
+
+        function finishScratch() {
+            if (curSc.done) return;
+            curSc.done = true;
+            foilList.forEach(f => { f.cleared = true; f.pct = 100; f.ctx.clearRect(0, 0, f.cv.width, f.cv.height); });
+            coinHand.classList.add('hidden');
+            document.getElementById('sc-pct').textContent = '100%';
+            document.getElementById('btn-sc-reveal').classList.add('hidden');
+            document.getElementById('btn-sc-to-desk').classList.remove('hidden');
+            const b = document.getElementById('sc-banner');
+            b.classList.remove('hidden');
+            if (curSc.prize > 0) {
+                SFX.fanfare();
+                b.textContent = `🎉 恭喜刮中 $${curSc.prize.toLocaleString()}！快拿給阿嬤兌獎！`;
+                b.className = 'mt-3 w-full text-center text-sm font-black py-2.5 rounded-xl bg-amber-400 text-red-950 shadow-lg';
+            } else {
+                SFX.lose();
+                b.textContent = '😅 沒中耶，拿給阿嬤掃描確認一下吧！';
+                b.className = 'mt-3 w-full text-center text-sm font-black py-2.5 rounded-xl bg-black/50 text-amber-200';
+            }
+        }
+        document.getElementById('btn-sc-reveal').onclick = finishScratch;
+        document.getElementById('btn-sc-to-desk').onclick = () => {
+            if (!curSc.sent) {
+                curSc.sent = true;
+                state.tickets.unshift({
+                    id: 'SC-' + Date.now().toString().slice(-6),
+                    title: `《${curSc.card.name}》($${curSc.card.price})`,
+                    detail: curSc.card.rule,
+                    drawText: curSc.prize > 0 ? `刮中 $${curSc.prize.toLocaleString()}` : '未中獎',
+                    prize: curSc.prize, status: 'ready'
+                });
+                saveState();
+            }
+            showScene('desk');
+        };
+
+        /* =====================================================================
+         * 6. 樂透與運彩（對齊真實時間每 10 分鐘整點固定開獎）
+         * ===================================================================== */
+        const modalTalk = document.getElementById('modal-talk');
+        const talkSpeech = document.getElementById('talk-speech');
+        const talkBody = document.getElementById('talk-body');
+        let lottoType = '539', manualSet = new Set();
+
+        const MATCHES = [
+            { id: 'bb', name: '⚾ 棒球模擬賽', h: '猛龍', a: '雷霆', hO: 1.9, aO: 2.0 },
+            { id: 'bk', name: '🏀 籃球對決', h: '紅隊', a: '藍隊', hO: 1.85, aO: 1.95 },
+            { id: 'sc', name: '⚽ 足球 PK 大戰', h: '雄鷹', a: '海星', hO: 2.0, aO: 1.9 }
+        ];
+
+        // 依固定期數 ID 產生決定性比分，讓同時間點開的所有玩家結果一致
+        function getDeterministicScores(slotId) {
+            const res = {};
+            MATCHES.forEach((m, idx) => {
+                const seed = (slotId * 9301 + idx * 49297 + 233280) % 233280;
+                const r1 = (seed / 233280);
+                const r2 = (((seed * 17 + 13) % 233280) / 233280);
+                let h = Math.floor(r1 * 8) + 1;
+                let a = Math.floor(r2 * 8) + 1;
+                if (h === a) h++;
+                res[m.id] = { w: h > a ? 'home' : 'away', txt: `${m.h}${h}:${a}${m.a}` };
+            });
+            return res;
+        }
+
+        window.openTalk = function(step) {
+            SFX.click(); modalTalk.classList.remove('hidden');
+            const slot = getCurrentSlot();
+            if (step === 'lotto') {
+                talkSpeech.textContent = '想買哪一種樂透呢？都支援電腦快選或自己選號喔！';
+                talkBody.innerHTML = `
+                    <button type="button" onclick="lottoType='539';openTalk('mode')" class="btn-dark w-full py-2.5 rounded-xl text-sm">今彩 539 ($50)</button>
+                    <button type="button" onclick="lottoType='bingo';openTalk('mode')" class="btn-dark w-full py-2.5 rounded-xl text-sm">BINGO BINGO 賓果 ($25)</button>
+                    <button type="button" onclick="lottoType='star3';openTalk('mode')" class="btn-dark w-full py-2.5 rounded-xl text-sm">三星彩 ($25)</button>
+                `;
+            } else if (step === 'mode') {
+                talkSpeech.textContent = '要電腦選號還是自己選呢？';
+                talkBody.innerHTML = `
+                    <button type="button" onclick="buyQuickLotto()" class="bg-emerald-500 text-white font-black border-2 border-emerald-200 w-full py-2.5 rounded-xl text-sm">🤖 電腦選號（快選）</button>
+                    <button type="button" onclick="manualSet.clear();openTalk('manual')" class="bg-sky-500 text-white font-black border-2 border-sky-200 w-full py-2.5 rounded-xl text-sm">✍️ 個人自選號碼</button>
+                `;
+            } else if (step === 'manual') {
+                if (lottoType === '539') {
+                    talkSpeech.textContent = `請點選 5 個號碼（${manualSet.size}/5）`;
+                    talkBody.innerHTML = `<div class="grid grid-cols-7 gap-1">${Array.from({length:39},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},5)" class="h-8 rounded text-xs font-black border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/40'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">確認出票 ($50)</button>`;
+                } else if (lottoType === 'bingo') {
+                    talkSpeech.textContent = `賓果：猜大小或選 3 碼（${manualSet.size}/3）`;
+                    talkBody.innerHTML = `<div class="grid grid-cols-2 gap-1.5 mb-2"><button type="button" onclick="buyBingoBS('big')" class="bg-amber-400 text-red-950 font-black py-1.5 rounded-lg text-xs">猜大 ($25)</button><button type="button" onclick="buyBingoBS('small')" class="bg-sky-400 text-red-950 font-black py-1.5 rounded-lg text-xs">猜小 ($25)</button></div><div class="grid grid-cols-8 gap-1 max-h-40 overflow-y-auto">${Array.from({length:80},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},3)" class="h-7 rounded text-[10px] font-bold border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/30'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">3星出票 ($25)</button>`;
+                } else {
+                    talkSpeech.textContent = '請輸入 3 位數（000~999）';
+                    talkBody.innerHTML = `<div class="flex justify-center gap-2 my-2"><input id="m-d1" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-d2" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-d3" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"></div><div class="flex justify-center gap-3 text-xs font-bold mb-2"><label><input type="radio" name="m-s3" value="exact" checked> 正彩 ($12,500)</label><label><input type="radio" name="m-s3" value="group"> 組彩 ($2,000)</label></div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm">確認出票 ($25)</button>`;
+                }
+            } else if (step === 'sports') {
+                talkSpeech.textContent = `今日第 ${slot.roundOfDay} 期（固定 ${slot.nextLabel} 整點開獎）：`;
+                talkBody.innerHTML = `
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <select id="sp-amt" class="bg-red-950 border border-amber-400 rounded-lg px-2 py-1 font-bold text-amber-200"><option value="100">押 $100</option><option value="200">押 $200</option><option value="500">押 $500</option><option value="1000">押 $1,000</option></select>
+                        <button type="button" onclick="settleSports(true)" class="bg-emerald-600 text-white font-bold px-2.5 py-1 rounded-lg">⚡ 立即開獎測試</button>
+                    </div>
+                    ${MATCHES.map(m => `<div class="bg-black/40 border border-emerald-400/40 rounded-xl p-2 space-y-1"><div class="text-xs font-black text-emerald-300">${m.name}</div><div class="grid grid-cols-2 gap-1.5"><button type="button" onclick="betSport('${m.id}','home')" class="bg-emerald-800 py-1.5 rounded-lg text-[11px] font-bold">${m.h} 勝 (${m.hO})</button><button type="button" onclick="betSport('${m.id}','away')" class="bg-teal-800 py-1.5 rounded-lg text-[11px] font-bold">${m.a} 勝 (${m.aO})</button></div></div>`).join('')}
+                `;
+            }
+        };
+        document.getElementById('btn-close-talk').onclick = () => modalTalk.classList.add('hidden');
+        window.togN = (n, max) => { SFX.click(); manualSet.has(n) ? manualSet.delete(n) : (manualSet.size < max && manualSet.add(n)); openTalk('manual'); };
+
+        function issueLotto(type, mode, picks, extra = {}) {
+            const cost = type === '539' ? 50 : 25;
+            if (!canAfford(cost)) return;
+            state.cash -= cost;
+            let title = '', detail = '', drawText = '', prize = 0;
+            if (type === '539') {
+                const draw = randomPick(5, 39), hits = picks.filter(n => draw.includes(n)).length;
+                prize = ({ 0:0, 1:0, 2:50, 3:300, 4:2000, 5:80000 })[hits] || 0;
+                title = `今彩539 (${mode==='quick'?'快選':'自選'})`; detail = `選號: ${picks.join(',')}`; drawText = `開獎: ${draw.join(',')} 中${hits}碼`;
+            } else if (type === 'bingo') {
+                const draw = randomPick(20, 80);
+                if (extra.bs) {
+                    const big = draw.filter(n => n >= 41).length;
+                    prize = ((extra.bs === 'big' && big >= 13) || (extra.bs === 'small' && (20 - big) >= 13)) ? 150 : 0;
+                    title = `BINGO 猜${extra.bs==='big'?'大':'小'}`; detail = `預測 ${extra.bs==='big'?'大≥13':'小≥13'}`; drawText = `大${big}:小${20-big}`;
+                } else {
+                    const hits = picks.filter(n => draw.includes(n)).length;
+                    prize = ({ 0:0, 1:0, 2:50, 3:500 })[hits] || 0;
+                    title = `BINGO 3星`; detail = `選號: ${picks.join(',')}`; drawText = `中 ${hits} 碼`;
+                }
+            } else {
+                const draw = [0,1,2].map(() => String(Math.floor(Math.random()*10))), sm = extra.sm || 'exact';
+                if (sm === 'exact' && picks.join('') === draw.join('')) prize = 12500;
+                if (sm === 'group' && [...picks].sort().join('') === [...draw].sort().join('')) prize = 2000;
+                title = `三星彩 ${sm==='exact'?'正彩':'組彩'}`; detail = `選號: ${picks.join('')}`; drawText = `開獎: ${draw.join('')}`;
+            }
+            state.tickets.unshift({ id: 'LT-' + Date.now().toString().slice(-6), title, detail, drawText, prize, status: 'ready' });
+            logLedger(`買 ${title}`, -cost);
+            saveState(); SFX.print(); modalTalk.classList.add('hidden');
+            grannySay('印好囉！去兌獎桌掃描看看有沒有中！', 'happy'); toast(`已印出 ${title}！`);
+        }
+        window.buyQuickLotto = () => lottoType==='539' ? issueLotto('539','quick',randomPick(5,39)) : (lottoType==='bingo' ? issueLotto('bingo','quick',randomPick(3,80)) : issueLotto('star3','quick',[0,1,2].map(()=>String(Math.floor(Math.random()*10)))));
+        window.buyManualLotto = () => {
+            if (lottoType === '539') return manualSet.size===5 ? issueLotto('539','manual',[...manualSet].sort((a,b)=>a-b)) : toast('請選滿 5 碼！','bg-red-600 text-white');
+            if (lottoType === 'bingo') return manualSet.size===3 ? issueLotto('bingo','manual',[...manualSet].sort((a,b)=>a-b)) : toast('請選滿 3 碼！','bg-red-600 text-white');
+            const p = [document.getElementById('m-d1').value, document.getElementById('m-d2').value, document.getElementById('m-d3').value].map(v => String(Math.max(0, Math.min(9, Number(v)||0))));
+            issueLotto('star3','manual',p,{ sm: document.querySelector('input[name="m-s3"]:checked').value });
+        };
+        window.buyBingoBS = bs => issueLotto('bingo','manual',[],{ bs });
+
+        window.betSport = function(matchId, side) {
+            const bet = Number(document.getElementById('sp-amt').value);
+            if (!canAfford(bet)) return;
+            const slot = getCurrentSlot();
+            const m = MATCHES.find(x => x.id === matchId), pick = side==='home'?m.h:m.a, odds = side==='home'?m.hO:m.aO;
+            state.cash -= bet;
+            state.tickets.unshift({
+                id: 'SP-' + Date.now().toString().slice(-6),
+                title: `${m.name} (第${slot.roundOfDay}期)`,
+                detail: `押${pick} $${bet} (${odds})`,
+                drawText: '', prize: 0, status: 'pending_sport',
+                slotId: slot.slotId, matchId, side, bet, odds
+            });
+            logLedger(`運彩 ${m.name}`, -bet);
+            saveState(); SFX.print(); modalTalk.classList.add('hidden');
+            toast(`已下注 ${pick} $${bet}！${slot.nextLabel} 自動開獎`);
+        };
+
+        window.settleSports = function(forceAll = false) {
+            const nowSlot = getCurrentSlot().slotId;
+            let cnt = 0;
+            state.tickets.forEach(t => {
+                if (t.status === 'pending_sport' && (forceAll || t.slotId < nowSlot)) {
+                    const res = getDeterministicScores(t.slotId || nowSlot);
+                    t.drawText = res[t.matchId].txt;
+                    t.prize = t.side === res[t.matchId].w ? Math.round(t.bet * t.odds) : 0;
+                    t.status = 'ready';
+                    cnt++;
+                }
+            });
+            saveState(); renderDesk();
+            if (cnt > 0) {
+                SFX.coin();
+                toast(`運彩開獎！${cnt} 張注單可去兌獎桌掃描！`, 'bg-emerald-400 text-emerald-950');
+            } else if (forceAll) {
+                toast('目前沒有待開獎的運彩注單');
+            }
+        };
+
+        // 永遠對齊系統時間每 10 分鐘整點（:00, :10, :20, :30, :40, :50）
+        setInterval(() => {
+            const slot = getCurrentSlot();
+            const diffSec = Math.max(0, Math.floor((slot.nextDrawTime - Date.now()) / 1000));
+            const txt = `${String(Math.floor(diffSec / 60)).padStart(2, '0')}:${String(diffSec % 60).padStart(2, '0')}`;
+            document.getElementById('sp-pill-timer').textContent = txt;
+            document.getElementById('desk-sp-timer').textContent = `${slot.nextLabel} (${txt})`;
+            if (slot.slotId > state.lastCheckedSlot) {
+                state.lastCheckedSlot = slot.slotId;
+                settleSports(false);
+            }
+        }, 1000);
+
+        /* =====================================================================
+         * 7. 兌獎桌掃描與金幣噴飛
+         * ===================================================================== */
+        function spawnCoins(n = 14) {
+            const r = document.getElementById('crt-box').getBoundingClientRect();
+            const sx = r.left + r.width / 2, sy = r.top + r.height / 2;
+            for (let i = 0; i < n; i++) {
+                const c = document.createElement('div');
+                c.className = 'flying-coin'; c.textContent = '$';
+                c.style.left = sx + 'px'; c.style.top = sy + 'px';
+                c.style.setProperty('--tx', `${(Math.random()-0.5)*260}px`);
+                c.style.setProperty('--ty', `${-80 - Math.random()*160}px`);
+                document.body.appendChild(c); setTimeout(() => c.remove(), 900);
+            }
+        }
+        function renderDesk() {
+            const ready = state.tickets.filter(t => t.status === 'ready');
+            const pend = state.tickets.filter(t => t.status === 'pending_sport');
+            document.getElementById('desk-ready-list').innerHTML = ready.length
+                ? ready.map(t => `<div class="bg-amber-50 text-stone-900 rounded-xl p-2.5 border border-dashed border-amber-600 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-black text-xs text-red-900 truncate">${t.title}</div><div class="text-[11px] text-stone-600">${t.detail}</div></div><button type="button" onclick="scanOne('${t.id}')" class="btn-gold px-2.5 py-1 rounded-lg text-[11px] shrink-0">掃描</button></div>`).join('')
+                : `<div class="text-center text-xs text-amber-100/60 py-5">桌上目前沒有待掃描彩券</div>`;
+            document.getElementById('desk-pending-list').innerHTML = pend.length
+                ? pend.map(t => `<div class="bg-amber-50/90 text-stone-900 rounded-xl p-2 border border-dashed border-emerald-600 text-xs"><div class="font-black text-emerald-900">${t.title}</div><div class="text-[11px]">${t.detail}</div></div>`).join('')
+                : `<div class="text-center text-xs text-emerald-100/60 py-3">沒有未開獎運彩</div>`;
+        }
+        window.scanOne = function(id) {
+            const idx = state.tickets.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const t = state.tickets.splice(idx, 1)[0];
+            const box = document.getElementById('scanner-box');
+            box.classList.add('scanner-active'); SFX.beep();
+            setTimeout(() => box.classList.remove('scanner-active'), 400);
+            if (t.prize > 0) {
+                state.cash += t.prize; logLedger(`兌獎 ${t.title}`, t.prize); SFX.coin(); spawnCoins(16);
+                document.getElementById('crt-main').textContent = `中獎！ +$${t.prize.toLocaleString()}`;
+                document.getElementById('crt-sub').textContent = `${t.title}｜${t.drawText}`;
+                toast(`中獎入帳 +$${t.prize.toLocaleString()}！`, 'bg-emerald-400 text-emerald-950');
+            } else {
+                SFX.lose();
+                document.getElementById('crt-main').textContent = '銘謝惠顧，再接再厲';
+                document.getElementById('crt-sub').textContent = `${t.title}｜${t.drawText}`;
+            }
+            saveState(); renderDesk();
+        };
+        document.getElementById('btn-scan-all').onclick = () => {
+            const ready = state.tickets.filter(t => t.status === 'ready');
+            if (!ready.length) return toast('沒有可掃描的彩券！');
+            const sum = ready.reduce((a, b) => a + b.prize, 0);
+            state.tickets = state.tickets.filter(t => t.status !== 'ready');
+            SFX.beep();
+            if (sum > 0) { state.cash += sum; logLedger(`批次兌獎 ${ready.length}張`, sum); SFX.coin(); spawnCoins(22); document.getElementById('crt-main').textContent = `批次總獎金 +$${sum.toLocaleString()}`; }
+            else { SFX.lose(); document.getElementById('crt-main').textContent = '銘謝惠顧，再接再厲'; }
+            document.getElementById('crt-sub').textContent = `共掃描 ${ready.length} 張彩券`;
+            saveState(); renderDesk();
+        };
+        document.getElementById('btn-desk-settle').onclick = () => settleSports(true);
+
+        /* =====================================================================
+         * 8. 資訊彈窗（雲端排行榜 / 帳本 / 玩法說明 / 靜音）
+         * ===================================================================== */
+        function showInfo(title, html) {
+            SFX.click();
+            document.getElementById('info-title').textContent = title;
+            document.getElementById('info-body').innerHTML = html;
+            document.getElementById('modal-info').classList.remove('hidden');
+        }
+        document.getElementById('btn-close-info').onclick = () => document.getElementById('modal-info').classList.add('hidden');
+
+        document.getElementById('btn-lb-top').onclick = () => {
+            const sorted = getMergedLeaderboard();
+            const statusTxt = cloudReady ? '<span class="text-emerald-400">● 雲端即時連線中</span>' : '<span class="text-amber-300">● 單機預覽模式</span>';
+            showInfo(`🏆 今日雲端排行榜 (${todayKey()})`, `
+                <div class="text-[11px] font-bold mb-2 flex items-center justify-between">
+                    <span>跨裝置即時同步，午夜 12 點刷新</span>${statusTxt}
+                </div>
+                <div class="flex gap-2 mb-3">
+                    <input id="lb-name" value="${state.playerName}" placeholder="輸入你的暱稱" maxlength="10" class="flex-1 px-2.5 py-1.5 rounded-xl bg-black/50 border border-amber-400 text-amber-100 text-xs">
+                    <button type="button" onclick="submitLB()" class="btn-gold px-3 py-1.5 rounded-xl text-xs shrink-0">登錄 $${state.bestCash.toLocaleString()}</button>
+                </div>
+                <div class="space-y-1.5 max-h-60 overflow-y-auto">
+                    ${sorted.map((e, i) => `
+                        <div class="flex justify-between items-center bg-black/40 px-3 py-2 rounded-xl border ${e.isNpc ? 'border-amber-500/20' : 'border-emerald-400/50'}">
+                            <span class="flex items-center gap-1.5">
+                                <span class="text-amber-300 font-black w-5">${i + 1}.</span>
+                                <span class="font-bold">${e.name}</span>
+                                ${e.isNpc ? '' : '<span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 rounded">玩家</span>'}
+                            </span>
+                            <span class="text-amber-300 font-black tabular-nums">$${e.score.toLocaleString()}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `);
+        };
+
+        window.submitLB = async () => {
+            const name = document.getElementById('lb-name').value.trim() || '無名乖孫';
+            state.playerName = name;
+            SFX.coin();
+            await syncScoreToCloud(false);
+            renderMarquee();
+            document.getElementById('btn-lb-top').click();
+        };
+
+        document.getElementById('btn-ledger').onclick = () => showInfo('📒 我的帳本', `
+            <div class="flex justify-between bg-black/40 p-2.5 rounded-xl border border-amber-500/40 mb-2 font-black">
+                <span>目前欠阿嬤：</span><span class="text-red-400">$${state.debt.toLocaleString()}</span>
+            </div>
+            <div class="space-y-1.5 max-h-60 overflow-y-auto">${state.ledger.length ? state.ledger.map(l => `<div class="flex justify-between bg-black/30 px-2.5 py-1.5 rounded-lg text-xs"><span>[${l.time}] ${l.text}</span><span class="${l.amount>=0?'text-emerald-400':'text-red-400'} font-bold">${l.amount>=0?'+':''}$${l.amount.toLocaleString()}</span></div>`).join('') : '<div class="text-center text-amber-200/60 py-4">尚無記帳紀錄</div>'}</div>
+        `);
+
+        document.getElementById('btn-help').onclick = () => showInfo('📖 玩法說明', `
+            <p>1. 點擊 3D 玻璃櫃中的 <b>6 款超擬真刮刮樂</b> 進入綠色立體刮獎墊，每格都有獨立的金屬拉絲銀漆，按住手指或滑鼠連續拖曳即可刮開！</p>
+            <p>2. 點 <b>「我要買樂透 / 買運彩」</b> 跟阿嬤對話購買。運彩永遠對齊真實時間每 10 分鐘（<b>:00 / :10 / :20 / :30 / :40 / :50</b>）自動開獎！</p>
+            <p>3. 沒錢了隨時點頂部 <b>「🔄 投胎」</b> 即可重置回 <b>$3,000</b> 重玩（雲端榜單紀錄會保留）。</p>
+            <p>4. 點 <b>「排行」</b> 取好暱稱即可登錄今日最高金額，與朋友即時比拚！</p>
+        `);
+
+        document.getElementById('btn-mute').onclick = () => {
+            SFX.muted = !SFX.muted;
+            document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊';
+        };
+
+        // 初始化
+        updateHUD();
+        initCloud();
+    </script>
+</body>
+</html>
