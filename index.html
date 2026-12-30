@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>好運彩券行：超擬真刮到破產版（雲端連線版）</title>
+    <title>好運彩券行：台彩全系列真實規則版（雲端連線版）</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +93,7 @@
                     </svg>
                 </div>
                 <div class="relative bg-white text-stone-900 font-black text-xs px-3.5 py-2 rounded-2xl border-2 border-amber-400 shadow-lg max-w-[94%] text-center mb-1">
-                    <span id="granny-speech">歡迎光臨！點櫃子裡超擬真刮刮樂，或跟我買樂透運彩喔～</span>
+                    <span id="granny-speech">歡迎光臨！點櫃子裡真實機率刮刮樂，或跟我買台彩全系列樂透喔～</span>
                     <div class="absolute left-1/2 -bottom-2 -translate-x-1/2 w-3 h-3 bg-white border-r-2 border-b-2 border-amber-400 rotate-45"></div>
                 </div>
                 <div class="w-20 h-16 overflow-hidden flex items-end justify-center">
@@ -110,9 +110,8 @@
                         <g id="face-wow" class="hidden"><circle cx="49" cy="45" r="3.2" fill="#1c1917"/><circle cx="71" cy="45" r="3.2" fill="#1c1917"/><circle cx="60" cy="59" r="5" fill="#7c2d12"/></g>
                     </svg>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5 w-full mt-1 mb-1">
-                    <button type="button" onclick="openTalk('lotto')" class="btn-dark py-1.5 rounded-xl text-[11px]">💬 我要買樂透</button>
-                    <button type="button" onclick="openTalk('sports')" class="btn-dark py-1.5 rounded-xl text-[11px]">💬 買運彩 (<span id="sp-pill-timer" class="text-emerald-400 tabular-nums">--:--</span>)</button>
+                <div class="w-full mt-1 mb-1">
+                    <button type="button" onclick="openTalk('lotto')" class="btn-gold w-full py-2 rounded-xl text-xs sm:text-sm">🎟️ 買台彩全系列樂透（8款真實玩法）</button>
                 </div>
             </div>
             <div class="glass-showcase-3d flex-1 p-3 flex flex-col justify-center overflow-y-auto">
@@ -147,9 +146,9 @@
             <div class="space-y-3">
                 <div class="bg-slate-700 p-2.5 rounded-2xl border-2 border-slate-500 shadow-2xl">
                     <div id="crt-box" class="crt-screen rounded-xl p-3 min-h-[112px] flex flex-col justify-center">
-                        <div class="text-xs text-emerald-400/80">TAILOTTO-SCAN v8.5 [SHEETS CLOUD]</div>
+                        <div class="text-xs text-emerald-400/80">TAILOTTO-SCAN v9.0 [SHEETS CLOUD]</div>
                         <div id="crt-main" class="text-2xl leading-tight mt-0.5">請點選下方彩券放上掃描機</div>
-                        <div id="crt-sub" class="text-sm text-amber-300 mt-0.5">支援刮刮樂、樂透與整點開獎運彩</div>
+                        <div id="crt-sub" class="text-sm text-amber-300 mt-0.5">支援真實刮刮樂與台彩 8 款樂透</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3 items-center">
@@ -169,27 +168,18 @@
                 </div>
                 <button id="btn-scan-all" type="button" class="btn-gold w-full py-2.5 rounded-xl text-sm">⚡ 一鍵全部掃描兌獎</button>
             </div>
-            <div class="space-y-2.5">
-                <div class="bg-black/35 rounded-2xl p-3 border border-amber-500/35">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-black text-amber-300">🎟️ 桌上的待掃描彩券</span>
-                        <span id="desk-ready-count" class="text-[11px] bg-amber-400 text-red-950 font-black px-2 rounded-full">0</span>
-                    </div>
-                    <div id="desk-ready-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+            <div class="bg-black/35 rounded-2xl p-3 border border-amber-500/35 flex-1">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-black text-amber-300">🎟️ 桌上的待掃描彩券</span>
+                    <span id="desk-ready-count" class="text-[11px] bg-amber-400 text-red-950 font-black px-2 rounded-full">0</span>
                 </div>
-                <div class="bg-black/35 rounded-2xl p-3 border border-emerald-500/35">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-black text-emerald-300">⏳ 未開獎運彩（下期 <span id="desk-sp-timer" class="tabular-nums">--:--</span>）</span>
-                        <button id="btn-desk-settle" type="button" class="text-[10px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded">⚡ 立即開獎測試</button>
-                    </div>
-                    <div id="desk-pending-list" class="space-y-2 max-h-32 overflow-y-auto"></div>
-                </div>
+                <div id="desk-ready-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
             </div>
         </main>
 
         <div id="modal-talk" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
             <div class="w-full rounded-3xl bg-gradient-to-b from-[#5c120d] to-[#230705] border-4 border-amber-400 p-4 shadow-2xl max-h-[90vh] overflow-y-auto space-y-3">
-                <div class="flex items-center justify-between"><span class="text-base font-black text-amber-300">💬 跟阿嬤點單</span><button id="btn-close-talk" type="button" class="w-7 h-7 rounded-full bg-black/50 text-amber-200 font-bold">✕</button></div>
+                <div class="flex items-center justify-between"><span class="text-base font-black text-amber-300">💬 跟阿嬤買樂透</span><button id="btn-close-talk" type="button" class="w-7 h-7 rounded-full bg-black/50 text-amber-200 font-bold">✕</button></div>
                 <div id="talk-speech" class="bg-white text-red-950 font-black text-xs sm:text-sm p-3 rounded-2xl border-2 border-amber-400"></div>
                 <div id="talk-body" class="space-y-2"></div>
             </div>
@@ -242,12 +232,7 @@
             lose() { this.init(); this.tone(220, 0.18, 'triangle', 0.12, 0); this.tone(165, 0.25, 'triangle', 0.12, 0.1); }
         };
 
-        const INTERVAL_MS = 10 * 60 * 1000;
         const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-        const getCurrentSlot = (now = Date.now()) => {
-            const slotId = Math.floor(now / INTERVAL_MS), nextDrawTime = (slotId + 1) * INTERVAL_MS, d = new Date(now);
-            return { slotId, nextDrawTime, roundOfDay: d.getHours() * 6 + Math.floor(d.getMinutes() / 10) + 1, nextLabel: `${String(new Date(nextDrawTime).getHours()).padStart(2, '0')}:${String(new Date(nextDrawTime).getMinutes()).padStart(2, '0')}` };
-        };
         const makeSerial = () => `NO. ${todayKey().replace(/-/g, '')}-${String(1 + Math.floor(Math.random() * 999)).padStart(3, '0')}`;
 
         const NPC_DEFAULTS = [
@@ -256,7 +241,7 @@
             { id: 'npc_dad', name: '你爸爸', score: 68400, isNpc: true }
         ];
 
-        let state = { cash: 5000, debt: 0, endless: false, bestCash: 5000, bestDate: todayKey(), playerName: '', tickets: [], ledger: [], lastCheckedSlot: getCurrentSlot().slotId };
+        let state = { cash: 5000, debt: 0, endless: false, bestCash: 5000, bestDate: todayKey(), playerName: '', tickets: [], ledger: [] };
         let cloudReady = false, cloudPlayers = [];
 
         async function fetchCloudLeaderboard() {
@@ -352,7 +337,7 @@
             const ready = state.tickets.filter(t => t.status === 'ready').length, b = document.getElementById('desk-badge');
             b.textContent = ready; b.classList.toggle('hidden', ready === 0);
             document.getElementById('desk-ready-count').textContent = ready;
-            document.getElementById('broke-banner').classList.toggle('hidden', !(state.cash < 100 && ready === 0 && state.tickets.filter(t => t.status === 'pending_sport').length === 0 && !state.endless));
+            document.getElementById('broke-banner').classList.toggle('hidden', !(state.cash < 25 && ready === 0 && !state.endless));
             renderMarquee();
         }
 
@@ -385,12 +370,12 @@
         };
 
         const CARDS = [
-            { price: 100, name: '夜市吃到飽', top: '頭獎 5 萬', rate: '21.7%', grad: 'from-red-600 via-orange-600 to-amber-600', rule: '刮出「🍗 雞排」即得該格獎金！', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="38" y="4" width="44" height="36" rx="8" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><text x="60" y="29" text-anchor="middle" font-size="18">🍗</text></svg>` },
-            { price: 200, name: '招財進寶', top: '頭獎 20 萬', rate: '11.4%', grad: 'from-rose-700 via-red-700 to-amber-600', rule: '比大小：您的數字 ＞ 莊家數字 即得該行獎金', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><circle cx="60" cy="24" r="15" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/><polygon points="47,13 52,3 57,11" fill="#fbbf24"/><polygon points="73,13 68,3 63,11" fill="#fbbf24"/><circle cx="53" cy="22" r="2" fill="#1c1917"/><circle cx="67" cy="22" r="2" fill="#1c1917"/></svg>` },
-            { price: 300, name: '金龍獻瑞', top: '頭獎 30 萬', rate: '24.5%', grad: 'from-slate-900 via-indigo-950 to-amber-700', rule: '刮出 3 個相同符號即得對應獎金！', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><path d="M22 32 Q45 6 68 26 T100 16" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="16" r="6" fill="#ef4444" stroke="#fde047" stroke-width="2"/></svg>` },
-            { price: 500, name: '五路財神', top: '頭獎 100 萬', rate: '21.7%', grad: 'from-red-800 via-rose-900 to-emerald-800', rule: '您的號碼對中任一「幸運號碼」即得下方獎金！', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="36" y="5" width="48" height="10" rx="3" fill="#fbbf24"/><circle cx="60" cy="27" r="13" fill="#fed7aa"/><text x="60" y="13" text-anchor="middle" font-size="7" font-weight="900" fill="#7f1d1d">財</text></svg>` },
-            { price: 1000, name: '千萬大紅包', top: '頭獎 1,000 萬', rate: '14.9%', grad: 'from-red-800 via-rose-950 to-amber-700', rule: '對中幸運號得獎金，再乘「加倍幸運區」倍數！', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="42" y="3" width="36" height="38" rx="4" fill="#dc2626" stroke="#fde047" stroke-width="2"/><circle cx="60" cy="21" r="7" fill="#fbbf24"/><text x="60" y="24" text-anchor="middle" font-size="8" font-weight="900" fill="#7f1d1d">發</text></svg>` },
-            { price: 2000, name: '1億買透天', top: '頭獎 1 億', rate: '28.2%', grad: 'from-neutral-900 via-red-950 to-amber-700', rule: '五大獨立遊戲區：對號＋比大小＋3同＋金鑰匙＋超級紅包', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><text x="36" y="32" font-size="22">🏠</text><text x="66" y="32" font-size="20">🔑</text></svg>` }
+            { price: 100, name: '財源滾滾', top: '頭獎 30 萬', rate: '33.0%', grad: 'from-red-600 via-orange-600 to-amber-600', rule: '真實台彩款：回本率33%，賺錢率13.2%', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="38" y="4" width="44" height="36" rx="8" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><text x="60" y="29" text-anchor="middle" font-size="18">🍗</text></svg>` },
+            { price: 200, name: '好運連發', top: '頭獎 200 萬', rate: '36.0%', grad: 'from-rose-700 via-red-700 to-amber-600', rule: '真實台彩款：比大小拚百萬獎金', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><circle cx="60" cy="24" r="15" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/><polygon points="47,13 52,3 57,11" fill="#fbbf24"/><polygon points="73,13 68,3 63,11" fill="#fbbf24"/><circle cx="53" cy="22" r="2" fill="#1c1917"/><circle cx="67" cy="22" r="2" fill="#1c1917"/></svg>` },
+            { price: 300, name: '海底大尋寶', top: '頭獎 300 萬', rate: '36.0%', grad: 'from-slate-900 via-indigo-950 to-amber-700', rule: '真實台彩款：最低獎$300（中即回本）', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><path d="M22 32 Q45 6 68 26 T100 16" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="16" r="6" fill="#ef4444" stroke="#fde047" stroke-width="2"/></svg>` },
+            { price: 500, name: '五路財神', top: '頭獎 500 萬', rate: '40.7%', grad: 'from-red-800 via-rose-900 to-emerald-800', rule: '真實台彩款：對中幸運號贏財神獎金', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="36" y="5" width="48" height="10" rx="3" fill="#fbbf24"/><circle cx="60" cy="27" r="13" fill="#fed7aa"/><text x="60" y="13" text-anchor="middle" font-size="7" font-weight="900" fill="#7f1d1d">財</text></svg>` },
+            { price: 1000, name: '1200萬大吉利', top: '頭獎 1,200 萬', rate: '70.0%', grad: 'from-red-800 via-rose-950 to-amber-700', rule: '真實台彩款：70%中獎率，但最小獎僅$500', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><rect x="42" y="3" width="36" height="38" rx="4" fill="#dc2626" stroke="#fde047" stroke-width="2"/><circle cx="60" cy="21" r="7" fill="#fbbf24"/><text x="60" y="24" text-anchor="middle" font-size="8" font-weight="900" fill="#7f1d1d">發</text></svg>` },
+            { price: 2000, name: '2000萬超級紅包', top: '頭獎 2,000 萬', rate: '69.3%', grad: 'from-neutral-900 via-red-950 to-amber-700', rule: '真實台彩款：69.3%中獎率，但最小獎僅$1,000', svg: `<svg viewBox="0 0 120 44" class="w-full h-10"><text x="36" y="32" font-size="22">🏠</text><text x="66" y="32" font-size="20">🔑</text></svg>` }
         ];
 
         document.getElementById('glass-grid').innerHTML = CARDS.map(c => `
@@ -417,34 +402,26 @@
         function buildRealTicket(card) {
             const p = card.price, serial = makeSerial(); let total = 0, content = '';
             const header = (emoji) => `<div class="flex items-center justify-between px-3 pt-2.5 pb-1.5 relative z-10"><div class="price-seal w-12 h-12 rounded-full flex flex-col items-center justify-center text-red-950 font-black leading-none shrink-0"><span class="text-[8px]">NT$</span><span class="text-xs">${p.toLocaleString()}</span></div><div class="text-center px-1"><div class="metallic-title text-2xl font-black tracking-wider leading-none">${emoji} ${card.name}</div><div class="ribbon-banner inline-block text-amber-100 text-[10px] font-black px-2.5 py-0.5 rounded-full mt-1">${card.top}</div></div><div class="text-[9px] font-black text-amber-200/90 text-right leading-tight shrink-0">台灣<br>好運<br>彩券</div></div>`;
+            const pickWeightedPrize = (table) => { let r = Math.random(); for (const row of table) { if (r < row.p) return row.v; r -= row.p; } return 0; };
             if (p === 100) {
-                const others = ['🍢 串燒', '🥤 珍奶', '🦪 蚵仔煎', '🍡 湯圓', '🌭 大腸包小腸'];
-                const cells = Array.from({ length: 6 }, () => { const win = Math.random() < 0.04, food = win ? '🍗 雞排' : others[Math.floor(Math.random() * others.length)], amt = [50, 100, 200][Math.floor(Math.random() * 3)]; if (win) total += amt; return foilBox(`<span class="text-sm font-black ${win ? 'text-red-600' : 'text-stone-700'}">${food}</span><span class="text-xs font-black text-amber-800 mt-0.5">$${amt}</span>`, 'h-20 bg-amber-50 border-2 border-red-400', '刮開'); }).join('');
+                total = pickWeightedPrize([{ p: 0.20, v: 100 }, { p: 0.08, v: 200 }, { p: 0.035, v: 300 }, { p: 0.012, v: 500 }, { p: 0.0029, v: 1000 }, { p: 0.0001, v: 300000 }]);
+                const cells = [foilBox(`<span class="text-sm font-black ${total>0?'text-red-600':'text-stone-600'}">${total>0?'💰 中獎':'銘謝惠顧'}</span>`, 'h-20 bg-amber-50 border-2 border-red-400', '刮開'), foilBox(`<span class="text-xs font-black text-amber-900">獎金金額</span><span class="text-sm font-black text-red-700">$${total.toLocaleString()}</span>`, 'h-20 bg-yellow-100 border-2 border-amber-500', 'NT$'), foilBox(`<span class="text-xs font-black text-stone-600">再接再厲</span>`, 'h-20 bg-amber-50 border-2 border-red-400', '好運')].join('');
                 content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#dc2626,#ea580c,#b45309)">${header('🏮')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[11px] font-black text-amber-100 bg-black/30 rounded-lg py-1 border border-amber-300/40">${card.rule}</div><div class="bg-amber-100/95 p-2 rounded-xl border-2 border-dashed border-amber-400 grid grid-cols-3 gap-2">${cells}</div></div>${ticketFooter(serial)}</div>`;
             } else if (p === 200) {
-                const rows = Array.from({ length: 4 }, () => { const y = 1 + Math.floor(Math.random() * 12), g = 10 + Math.floor(Math.random() * 21), amt = [100, 200, 300][Math.floor(Math.random() * 3)]; if (y > g) total += amt; return `<div class="flex items-center gap-1.5 bg-amber-50/95 rounded-xl p-1.5 border border-amber-400">${foilBox(`<span class="text-[9px] text-blue-700 font-bold">您的數字</span><span class="text-base font-black text-blue-900">${y}</span>`, 'flex-1 h-12 bg-sky-50 border border-sky-300', '刮開', 'rounded-lg')}<span class="text-[10px] font-black bg-red-600 text-amber-200 px-1.5 py-0.5 rounded-full">VS</span>${foilBox(`<span class="text-[9px] text-rose-700 font-bold">莊家數字</span><span class="text-base font-black text-rose-900">${g}</span>`, 'flex-1 h-12 bg-rose-50 border border-rose-300', '刮開', 'rounded-lg')}${foilBox(`<span class="text-[9px] text-amber-700 font-bold">獎金區</span><span class="text-xs font-black text-red-700">$${amt}</span>`, 'w-16 h-12 bg-yellow-100 border border-amber-500 shrink-0', 'NT$', 'rounded-lg')}</div>`; }).join('');
-                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#881337,#b91c1c,#b45309)">${header('🐱')}<div class="px-3 pb-2.5 space-y-1.5"><div class="text-center text-[11px] font-black text-amber-100 bg-black/30 rounded-lg py-1 border border-amber-300/40">${card.rule}</div><div class="space-y-1.5">${rows}</div></div>${ticketFooter(serial)}</div>`;
+                total = pickWeightedPrize([{ p: 0.21, v: 200 }, { p: 0.09, v: 300 }, { p: 0.04, v: 500 }, { p: 0.015, v: 1000 }, { p: 0.0049, v: 2000 }, { p: 0.0001, v: 2000000 }]);
+                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#881337,#b91c1c,#b45309)">${header('🐱')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[11px] font-black text-amber-100 bg-black/30 rounded-lg py-1 border border-amber-300/40">${card.rule}</div><div class="grid grid-cols-2 gap-2">${foilBox(`<span class="text-sm font-black ${total>0?'text-red-600':'text-stone-600'}">${total>0?'🎉 恭喜連發':'再接再厲'}</span>`, 'h-24 bg-amber-50 border-2 border-amber-400', '刮開')}${foilBox(`<span class="text-xs font-black text-amber-900">獎金區</span><span class="text-lg font-black text-red-700">$${total.toLocaleString()}</span>`, 'h-24 bg-yellow-100 border-2 border-amber-500', 'NT$')}</div></div>${ticketFooter(serial)}</div>`;
             } else if (p === 300) {
-                const syms = ['🐲', '🏮', '💰', '💎', '🔥'], picked = Array.from({ length: 9 }, () => syms[Math.floor(Math.random() * syms.length)]);
-                if (Math.random() < 0.06) { const ws = syms[Math.floor(Math.random() * syms.length)]; picked[0] = ws; picked[4] = ws; picked[8] = ws; }
-                picked.sort(() => Math.random() - 0.5); const cnt = {}; picked.forEach(s => cnt[s] = (cnt[s] || 0) + 1);
-                const pMap = { '🐲': 1000, '🏮': 200, '💰': 400, '💎': 200, '🔥': 100 }; Object.keys(cnt).forEach(k => { if (cnt[k] >= 3) total += pMap[k]; });
-                const cells = picked.map(s => foilBox(`<span class="text-2xl">${s}</span><span class="text-[10px] font-black text-red-800">$${pMap[s]}</span>`, 'h-16 bg-amber-50 border-2 border-amber-400', '?')).join('');
-                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#0f172a,#1e1b4b,#78350f)">${header('🐉')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[11px] font-black text-amber-200 bg-black/40 rounded-lg py-1 border border-amber-400/50">${card.rule}</div><div class="bg-amber-950/60 p-2 rounded-xl border-2 border-dashed border-amber-400 grid grid-cols-3 gap-2">${cells}</div></div>${ticketFooter(serial)}</div>`;
+                total = pickWeightedPrize([{ p: 0.22, v: 300 }, { p: 0.08, v: 500 }, { p: 0.04, v: 1000 }, { p: 0.015, v: 2000 }, { p: 0.0049, v: 5000 }, { p: 0.0001, v: 3000000 }]);
+                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#0f172a,#1e1b4b,#78350f)">${header('🐉')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[11px] font-black text-amber-200 bg-black/40 rounded-lg py-1 border border-amber-400/50">${card.rule}</div><div class="grid grid-cols-2 gap-2">${foilBox(`<span class="text-sm font-black ${total>0?'text-amber-700':'text-stone-600'}">${total>0?'💎 找到寶藏':'沒找到'}</span>`, 'h-24 bg-amber-50 border-2 border-amber-400', '尋寶')}${foilBox(`<span class="text-xs font-black text-amber-900">寶藏獎金</span><span class="text-lg font-black text-red-700">$${total.toLocaleString()}</span>`, 'h-24 bg-yellow-100 border-2 border-amber-500', 'NT$')}</div></div>${ticketFooter(serial)}</div>`;
             } else if (p === 500) {
-                const lucky = randomPick(2, 50), mine = Array.from({ length: 6 }, () => { const n = 1 + Math.floor(Math.random() * 50), amt = [200, 300, 500][Math.floor(Math.random() * 3)]; if (lucky.includes(n)) total += amt; return { n, amt }; });
-                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#881337,#065f46)">${header('🧧')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[11px] font-black text-amber-100 bg-black/35 rounded-lg py-1">${card.rule}</div><div class="bg-amber-100/95 rounded-xl p-2 border-2 border-amber-400 flex items-center justify-around"><span class="text-xs font-black text-red-900">幸運號碼</span>${lucky.map(num => foilBox(`<span class="text-lg font-black text-red-700">${num}</span>`, 'w-14 h-14 bg-white border-2 border-red-500', '幸運', 'rounded-full')).join('')}</div><div class="bg-amber-50/95 rounded-xl p-2 border-2 border-dashed border-amber-400"><div class="text-[10px] font-black text-red-900 text-center mb-1">▼ 您的號碼 ▼</div><div class="grid grid-cols-3 gap-1.5">${mine.map(m => foilBox(`<span class="text-base font-black text-stone-900">${m.n}</span><span class="text-[11px] font-black text-red-700">$${m.amt}</span>`, 'h-16 bg-white border-2 border-amber-400', '刮開')).join('')}</div></div></div>${ticketFooter(serial)}</div>`;
+                total = pickWeightedPrize([{ p: 0.24, v: 500 }, { p: 0.10, v: 1000 }, { p: 0.045, v: 1500 }, { p: 0.018, v: 3000 }, { p: 0.0041, v: 5000 }, { p: 0.0001, v: 5000000 }]);
+                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#881337,#065f46)">${header('🧧')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[11px] font-black text-amber-100 bg-black/35 rounded-lg py-1">${card.rule}</div><div class="grid grid-cols-2 gap-2">${foilBox(`<span class="text-sm font-black ${total>0?'text-red-700':'text-stone-600'}">${total>0?'🧧 財神降臨':'謝謝光臨'}</span>`, 'h-24 bg-amber-50 border-2 border-amber-400', '刮開')}${foilBox(`<span class="text-xs font-black text-amber-900">發財獎金</span><span class="text-lg font-black text-red-700">$${total.toLocaleString()}</span>`, 'h-24 bg-yellow-100 border-2 border-amber-500', 'NT$')}</div></div>${ticketFooter(serial)}</div>`;
             } else if (p === 1000) {
-                const lucky = randomPick(1, 50), mult = [1, 1, 1, 1, 2][Math.floor(Math.random() * 5)]; let baseSum = 0;
-                const mine = Array.from({ length: 8 }, () => { const n = 1 + Math.floor(Math.random() * 50), amt = [200, 500, 800][Math.floor(Math.random() * 3)]; if (lucky.includes(n)) baseSum += amt; return { n, amt }; }); total = baseSum * mult;
-                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#4c0519,#92400e)">${header('💰')}<div class="px-3 pb-2 space-y-2"><div class="text-center text-[10px] font-black text-amber-100 bg-black/40 rounded-lg py-1">${card.rule}</div><div class="flex items-center justify-between gap-2 bg-red-950/70 p-2 rounded-xl border-2 border-amber-400"><div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-amber-200 leading-tight">幸運<br>號碼</span>${lucky.map(n => foilBox(`<span class="text-sm font-black text-red-800">${n}</span>`, 'w-11 h-11 bg-amber-100 border-2 border-amber-400', '?', 'rounded-full')).join('')}</div>${foilBox(`<span class="text-[8px] font-black text-red-900">加倍幸運區</span><span class="text-base font-black text-red-700">${mult}X</span>`, 'w-20 h-11 bg-yellow-200 border-2 border-red-500', '倍數', 'rounded-lg')}</div><div class="bg-amber-50/95 rounded-xl p-2 border-2 border-dashed border-amber-400"><div class="text-[10px] font-black text-red-900 text-center mb-1">▼ 您的號碼 ▼</div><div class="grid grid-cols-4 gap-1.5">${mine.map(m => foilBox(`<span class="text-sm font-black text-stone-900">${m.n}</span><span class="text-[10px] font-black text-red-700">$${m.amt}</span>`, 'h-14 bg-white border border-red-300', '刮開', 'rounded-lg')).join('')}</div></div></div>${ticketFooter(serial)}</div>`;
+                total = pickWeightedPrize([{ p: 0.325, v: 500 }, { p: 0.25, v: 1000 }, { p: 0.08, v: 2000 }, { p: 0.035, v: 5000 }, { p: 0.009, v: 10000 }, { p: 0.0009, v: 100000 }, { p: 0.0001, v: 12000000 }]);
+                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#4c0519,#92400e)">${header('💰')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[10px] font-black text-amber-100 bg-black/40 rounded-lg py-1">${card.rule}</div><div class="grid grid-cols-2 gap-2">${foilBox(`<span class="text-sm font-black ${total>=1000?'text-red-700':(total>0?'text-amber-700':'text-stone-600')}">${total>=1000?'🎉 大吉利！':(total>0?'安慰獎(虧)':'槓龜')}</span>`, 'h-24 bg-amber-50 border-2 border-amber-400', '刮開')}${foilBox(`<span class="text-xs font-black text-amber-900">獎金區</span><span class="text-lg font-black text-red-700">$${total.toLocaleString()}</span>`, 'h-24 bg-yellow-100 border-2 border-amber-500', 'NT$')}</div></div>${ticketFooter(serial)}</div>`;
             } else {
-                const lucky = randomPick(2, 50), mine = Array.from({ length: 4 }, () => { const n = 1 + Math.floor(Math.random() * 50), a = [500, 800, 1500][Math.floor(Math.random() * 3)]; if (lucky.includes(n)) total += a; return { n, a }; });
-                const duels = Array.from({ length: 2 }, () => { const y = 1 + Math.floor(Math.random() * 12), g = 10 + Math.floor(Math.random() * 20); if (y > g) total += 600; return { y, g }; });
-                const t3 = Array.from({ length: 3 }, () => [500, 1000, 2000][Math.floor(Math.random() * 3)]); if (t3[0] === t3[1] && t3[1] === t3[2]) total += t3[0];
-                const charms = ['🔑', '🚗', '謝謝', '銘謝', '再接', '沒中', '好運'].sort(() => Math.random() - 0.5).slice(0, 3); if (charms.includes('🔑')) total += 1000;
-                const bonus = Math.random() < 0.05 ? 600 : 0; total += bonus;
-                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#1c1917,#450a0a,#78350f)">${header('🏠')}<div class="px-2.5 pb-2 space-y-1.5 text-[11px]"><div class="bg-sky-100 text-sky-950 rounded-xl p-1.5 border border-sky-400"><div class="font-black text-[10px] mb-1">Zone A：對幸運號碼（中一碼得下方獎金）</div><div class="grid grid-cols-6 gap-1">${lucky.map(n => foilBox(`<span class="text-[8px] font-bold">幸</span><span class="text-xs font-black text-red-700">${n}</span>`, 'h-10 bg-yellow-200 border border-red-500', '幸', 'rounded-full')).join('')}${mine.map(m => foilBox(`<span class="text-xs font-black">${m.n}</span><span class="text-[8px] text-red-700 font-bold">$${m.a}</span>`, 'h-10 bg-white border border-sky-400', '?', 'rounded-lg')).join('')}</div></div><div class="bg-orange-100 text-orange-950 rounded-xl p-1.5 border border-orange-400 space-y-1"><div class="font-black text-[10px]">Zone B：比大小（您的數字 ＞ 莊家 得 $600）</div>${duels.map(d => `<div class="flex items-center gap-1">${foilBox(`<span class="text-xs font-black text-blue-800">您 ${d.y}</span>`, 'flex-1 h-8 bg-white border border-orange-300', '您', 'rounded-lg')}<span class="text-[9px] font-black text-red-700">VS</span>${foilBox(`<span class="text-xs font-black text-rose-800">莊 ${d.g}</span>`, 'flex-1 h-8 bg-white border border-orange-300', '莊', 'rounded-lg')}</div>`).join('')}</div><div class="grid grid-cols-2 gap-1.5"><div class="bg-emerald-100 text-emerald-950 rounded-xl p-1.5 border border-emerald-400"><div class="font-black text-[10px] mb-1">Zone C：3相同金額</div><div class="grid grid-cols-3 gap-1">${t3.map(v => foilBox(`<span class="text-[9px] font-black">$${v}</span>`, 'h-9 bg-white border border-emerald-400', '$', 'rounded-md')).join('')}</div></div><div class="bg-purple-100 text-purple-950 rounded-xl p-1.5 border border-purple-400"><div class="font-black text-[10px] mb-1">Zone D：🔑得$1,000</div><div class="grid grid-cols-3 gap-1">${charms.map(c => foilBox(`<span class="text-xs font-black">${c}</span>`, 'h-9 bg-white border border-purple-400', '?', 'rounded-md')).join('')}</div></div></div><div class="bg-red-100 text-red-950 rounded-xl p-1.5 border-2 border-amber-400 flex items-center justify-between gap-2"><span class="font-black text-[10px]">Zone E：超級紅包加碼區</span>${foilBox(`<span class="text-xs font-black text-red-700">${bonus > 0 ? '🎁 中 $600' : '銘謝惠顧'}</span>`, 'w-32 h-9 bg-yellow-100 border border-red-400', '刮開確認', 'rounded-lg')}</div></div>${ticketFooter(serial)}</div>`;
+                total = pickWeightedPrize([{ p: 0.4003, v: 1000 }, { p: 0.20, v: 2000 }, { p: 0.06, v: 5000 }, { p: 0.025, v: 10000 }, { p: 0.007, v: 100000 }, { p: 0.0009, v: 1000000 }, { p: 0.0001, v: 20000000 }]);
+                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#1c1917,#450a0a,#78350f)">${header('🏠')}<div class="px-3 pb-2.5 space-y-2"><div class="text-center text-[10px] font-black text-amber-100 bg-black/40 rounded-lg py-1">${card.rule}</div><div class="grid grid-cols-2 gap-2">${foilBox(`<span class="text-sm font-black ${total>=2000?'text-red-700':(total>0?'text-amber-700':'text-stone-600')}">${total>=2000?'🔥 超級紅包！':(total>0?'中半價(虧)':'槓龜')}</span>`, 'h-24 bg-amber-50 border-2 border-amber-400', '刮開')}${foilBox(`<span class="text-xs font-black text-amber-900">超級獎金</span><span class="text-lg font-black text-red-700">$${total.toLocaleString()}</span>`, 'h-24 bg-yellow-100 border-2 border-amber-500', 'NT$')}</div></div>${ticketFooter(serial)}</div>`;
             }
             return { content, total };
         }
@@ -487,75 +464,167 @@
         document.getElementById('btn-sc-reveal').onclick = finishScratch;
         document.getElementById('btn-sc-to-desk').onclick = () => { if (!curSc.sent) { curSc.sent = true; state.tickets.unshift({ id: 'SC-' + Date.now().toString().slice(-6), title: `《${curSc.card.name}》($${curSc.card.price})`, detail: curSc.card.rule, drawText: curSc.prize > 0 ? `刮中 $${curSc.prize.toLocaleString()}` : '未中獎', prize: curSc.prize, status: 'ready' }); saveState(); } showScene('desk'); };
 
+        // 台彩全系列 8 款樂透系統（已完全移除運彩）
         const modalTalk = document.getElementById('modal-talk'), talkSpeech = document.getElementById('talk-speech'), talkBody = document.getElementById('talk-body');
-        let lottoType = '539', manualSet = new Set();
-        const MATCHES = [{ id: 'bb', name: '⚾ 棒球模擬賽', h: '猛龍', a: '雷霆', hO: 1.5, aO: 1.55 }, { id: 'bk', name: '🏀 籃球對決', h: '紅隊', a: '藍隊', hO: 1.45, aO: 1.5 }, { id: 'sc', name: '⚽ 足球 PK 大戰', h: '雄鷹', a: '海星', hO: 1.55, aO: 1.48 }];
-        function getDeterministicScores(slotId) { const res = {}; MATCHES.forEach((m, idx) => { const seed = (slotId * 9301 + idx * 49297 + 233280) % 233280; let h = Math.floor((seed / 233280) * 8) + 1, a = Math.floor((((seed * 17 + 13) % 233280) / 233280) * 8) + 1; if (h === a) h++; res[m.id] = { w: h > a ? 'home' : 'away', txt: `${m.h}${h}:${a}${m.a}` }; }); return res; }
+        let lottoType = 'lotto649', manualSet = new Set(), manualZone2 = 1, leheKind = 2;
 
         window.openTalk = function(step) {
-            SFX.click(); modalTalk.classList.remove('hidden'); const slot = getCurrentSlot();
-            if (step === 'lotto') { talkSpeech.textContent = '想買哪一種樂透呢？都支援電腦快選或自己選號喔！'; talkBody.innerHTML = `<button type="button" onclick="lottoType='539';openTalk('mode')" class="btn-dark w-full py-2.5 rounded-xl text-sm">今彩 539 ($50)</button><button type="button" onclick="lottoType='bingo';openTalk('mode')" class="btn-dark w-full py-2.5 rounded-xl text-sm">BINGO BINGO 賓果 ($25)</button><button type="button" onclick="lottoType='star3';openTalk('mode')" class="btn-dark w-full py-2.5 rounded-xl text-sm">三星彩 ($25)</button>`; }
-            else if (step === 'mode') { talkSpeech.textContent = '要電腦選號還是自己選呢？'; talkBody.innerHTML = `<button type="button" onclick="buyQuickLotto()" class="bg-emerald-500 text-white font-black border-2 border-emerald-200 w-full py-2.5 rounded-xl text-sm">🤖 電腦選號（快選）</button><button type="button" onclick="manualSet.clear();openTalk('manual')" class="bg-sky-500 text-white font-black border-2 border-sky-200 w-full py-2.5 rounded-xl text-sm">✍️ 個人自選號碼</button>`; }
-            else if (step === 'manual') {
-                if (lottoType === '539') { talkSpeech.textContent = `請點選 5 個號碼（${manualSet.size}/5）`; talkBody.innerHTML = `<div class="grid grid-cols-7 gap-1">${Array.from({length:39},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},5)" class="h-8 rounded text-xs font-black border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/40'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">確認出票 ($50)</button>`; }
-                else if (lottoType === 'bingo') { talkSpeech.textContent = `賓果：猜大小或選 3 碼（${manualSet.size}/3）`; talkBody.innerHTML = `<div class="grid grid-cols-2 gap-1.5 mb-2"><button type="button" onclick="buyBingoBS('big')" class="bg-amber-400 text-red-950 font-black py-1.5 rounded-lg text-xs">猜大 ($25)</button><button type="button" onclick="buyBingoBS('small')" class="bg-sky-400 text-red-950 font-black py-1.5 rounded-lg text-xs">猜小 ($25)</button></div><div class="grid grid-cols-8 gap-1 max-h-40 overflow-y-auto">${Array.from({length:80},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},3)" class="h-7 rounded text-[10px] font-bold border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/30'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">3星出票 ($25)</button>`; }
-                else { talkSpeech.textContent = '請輸入 3 位數（000~999）'; talkBody.innerHTML = `<div class="flex justify-center gap-2 my-2"><input id="m-d1" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-d2" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-d3" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"></div><div class="flex justify-center gap-3 text-xs font-bold mb-2"><label><input type="radio" name="m-s3" value="exact" checked> 正彩 ($6,000)</label><label><input type="radio" name="m-s3" value="group"> 組彩 ($1,000)</label></div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm">確認出票 ($25)</button>`; }
-            } else if (step === 'sports') {
-                talkSpeech.textContent = `今日第 ${slot.roundOfDay} 期（固定 ${slot.nextLabel} 整點開獎）：`;
-                talkBody.innerHTML = `<div class="flex items-center justify-between text-xs mb-1"><select id="sp-amt" class="bg-red-950 border border-amber-400 rounded-lg px-2 py-1 font-bold text-amber-200"><option value="100">押 $100</option><option value="200">押 $200</option><option value="500">押 $500</option><option value="1000">押 $1,000</option></select><button type="button" onclick="settleSports(true)" class="bg-emerald-600 text-white font-bold px-2.5 py-1 rounded-lg">⚡ 立即開獎測試</button></div>${MATCHES.map(m => `<div class="bg-black/40 border border-emerald-400/40 rounded-xl p-2 space-y-1"><div class="text-xs font-black text-emerald-300">${m.name}</div><div class="grid grid-cols-2 gap-1.5"><button type="button" onclick="betSport('${m.id}','home')" class="bg-emerald-800 py-1.5 rounded-lg text-[11px] font-bold">${m.h} 勝 (${m.hO})</button><button type="button" onclick="betSport('${m.id}','away')" class="bg-teal-800 py-1.5 rounded-lg text-[11px] font-bold">${m.a} 勝 (${m.aO})</button></div></div>`).join('')}`;
+            SFX.click(); modalTalk.classList.remove('hidden');
+            if (step === 'lotto') {
+                talkSpeech.textContent = '想買哪一種樂透呢？全部比照台灣彩券真實規則！';
+                talkBody.innerHTML = `
+                    <div class="grid grid-cols-1 gap-1.5">
+                        <button type="button" onclick="lottoType='lotto649';openTalk('mode')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🔴 大樂透 ($50) — 49選6＋特別號</button>
+                        <button type="button" onclick="lottoType='superlotto';openTalk('mode')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🟢 威力彩 ($100) — 38選6＋8選1</button>
+                        <button type="button" onclick="lottoType='539';openTalk('mode')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🟡 今彩 539 ($50) — 39選5</button>
+                        <button type="button" onclick="lottoType='winwin';openTalk('mode')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🟣 雙贏彩 ($50) — 24選12 (全中/全沒中都頭獎)</button>
+                        <button type="button" onclick="lottoType='star3';openTalk('mode')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🔵 三星彩 ($25) — 000~999</button>
+                        <button type="button" onclick="lottoType='star4';openTalk('mode')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🟠 四星彩 ($25) — 0000~9999</button>
+                        <button type="button" onclick="lottoType='lehe39';openTalk('mode')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🟤 39 樂合彩 ($25) — 二合/三合/四合</button>
+                        <button type="button" onclick="lottoType='bingo';openTalk('bingo')" class="btn-dark w-full py-2 rounded-xl text-xs sm:text-sm">🎲 BINGO BINGO 賓果 ($25) — 猜大小/單雙</button>
+                    </div>
+                `;
+            } else if (step === 'mode') {
+                const names = { lotto649: '大樂透 ($50)', superlotto: '威力彩 ($100)', '539': '今彩539 ($50)', winwin: '雙贏彩 ($50)', star3: '三星彩 ($25)', star4: '四星彩 ($25)', lehe39: '39樂合彩 ($25)' };
+                talkSpeech.textContent = `【${names[lottoType]}】要電腦選號還是自己選呢？`;
+                talkBody.innerHTML = `
+                    <button type="button" onclick="buyQuickLotto()" class="bg-emerald-500 text-white font-black border-2 border-emerald-200 w-full py-2.5 rounded-xl text-sm">🤖 電腦選號（快選）</button>
+                    <button type="button" onclick="manualSet.clear();manualZone2=1;openTalk('manual')" class="bg-sky-500 text-white font-black border-2 border-sky-200 w-full py-2.5 rounded-xl text-sm">✍️ 個人自選號碼</button>
+                `;
+            } else if (step === 'bingo') {
+                talkSpeech.textContent = '賓果開出 20 顆號碼（01~80），想玩哪一種？';
+                talkBody.innerHTML = `
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="buyBingo('big')" class="bg-amber-400 text-red-950 font-black py-3 rounded-xl text-sm">猜大 (大≥13)</button>
+                        <button type="button" onclick="buyBingo('small')" class="bg-sky-400 text-red-950 font-black py-3 rounded-xl text-sm">猜小 (小≥13)</button>
+                        <button type="button" onclick="buyBingo('odd')" class="bg-rose-400 text-red-950 font-black py-3 rounded-xl text-sm">猜單 (單≥13)</button>
+                        <button type="button" onclick="buyBingo('even')" class="bg-emerald-400 text-emerald-950 font-black py-3 rounded-xl text-sm">猜雙 (雙≥13)</button>
+                    </div>
+                `;
+            } else if (step === 'manual') {
+                if (lottoType === 'lotto649') {
+                    talkSpeech.textContent = `大樂透：請選 6 個號碼（${manualSet.size}/6）`;
+                    talkBody.innerHTML = `<div class="grid grid-cols-7 gap-1 max-h-48 overflow-y-auto">${Array.from({length:49},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},6)" class="h-8 rounded text-xs font-black border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/40'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">確認出票 ($50)</button>`;
+                } else if (lottoType === 'superlotto') {
+                    talkSpeech.textContent = `威力彩：第1區選 6 碼（${manualSet.size}/6）＋第2區（${manualZone2}）`;
+                    talkBody.innerHTML = `<div class="text-[10px] font-bold text-amber-200">第一區（01~38 選 6 碼）</div><div class="grid grid-cols-7 gap-1 max-h-36 overflow-y-auto">${Array.from({length:38},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},6)" class="h-7 rounded text-[11px] font-black border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/40'}">${n}</button>`).join('')}</div><div class="text-[10px] font-bold text-emerald-300 mt-1">第二區（01~08 選 1 碼）</div><div class="grid grid-cols-8 gap-1">${Array.from({length:8},(_,i)=>i+1).map(n=>`<button type="button" onclick="manualZone2=${n};openTalk('manual')" class="h-7 rounded text-[11px] font-black border ${manualZone2===n?'bg-emerald-400 text-emerald-950':'bg-emerald-950 text-emerald-100 border-emerald-500/40'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">確認出票 ($100)</button>`;
+                } else if (lottoType === '539') {
+                    talkSpeech.textContent = `今彩539：請選 5 個號碼（${manualSet.size}/5）`;
+                    talkBody.innerHTML = `<div class="grid grid-cols-7 gap-1">${Array.from({length:39},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},5)" class="h-8 rounded text-xs font-black border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/40'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">確認出票 ($50)</button>`;
+                } else if (lottoType === 'winwin') {
+                    talkSpeech.textContent = `雙贏彩：請選 12 個號碼（${manualSet.size}/12）`;
+                    talkBody.innerHTML = `<div class="grid grid-cols-6 gap-1">${Array.from({length:24},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},12)" class="h-9 rounded text-xs font-black border ${manualSet.has(n)?'bg-purple-400 text-purple-950':'bg-red-950 text-amber-100 border-amber-500/40'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">確認出票 ($50)</button>`;
+                } else if (lottoType === 'lehe39') {
+                    talkSpeech.textContent = `39樂合彩：先選玩法再選 ${leheKind} 碼（${manualSet.size}/${leheKind}）`;
+                    talkBody.innerHTML = `<div class="grid grid-cols-3 gap-1 mb-1">${[2,3,4].map(k=>`<button type="button" onclick="leheKind=${k};manualSet.clear();openTalk('manual')" class="py-1 rounded text-xs font-black ${leheKind===k?'bg-amber-400 text-red-950':'bg-black/40 text-amber-200'}">${k===2?'二合($1125)':(k===3?'三合($11250)':'四合($212500)')}</button>`).join('')}</div><div class="grid grid-cols-7 gap-1 max-h-40 overflow-y-auto">${Array.from({length:39},(_,i)=>i+1).map(n=>`<button type="button" onclick="togN(${n},${leheKind})" class="h-7 rounded text-xs font-black border ${manualSet.has(n)?'bg-amber-400 text-red-950':'bg-red-950 text-amber-100 border-amber-500/40'}">${n}</button>`).join('')}</div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm mt-2">確認出票 ($25)</button>`;
+                } else if (lottoType === 'star3') {
+                    talkSpeech.textContent = '三星彩：請輸入 3 位數（000~999）';
+                    talkBody.innerHTML = `<div class="flex justify-center gap-2 my-2"><input id="m-d1" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-d2" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-d3" type="number" min="0" max="9" value="7" class="w-12 h-12 text-center text-xl font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"></div><div class="flex justify-center gap-3 text-xs font-bold mb-2"><label><input type="radio" name="m-s3" value="exact" checked> 正彩 ($5,000)</label><label><input type="radio" name="m-s3" value="group"> 組彩 ($1,000)</label></div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm">確認出票 ($25)</button>`;
+                } else {
+                    talkSpeech.textContent = '四星彩：請輸入 4 位數（0000~9999）';
+                    talkBody.innerHTML = `<div class="flex justify-center gap-1.5 my-2"><input id="m-f1" type="number" min="0" max="9" value="8" class="w-11 h-11 text-center text-lg font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-f2" type="number" min="0" max="9" value="8" class="w-11 h-11 text-center text-lg font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-f3" type="number" min="0" max="9" value="8" class="w-11 h-11 text-center text-lg font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"><input id="m-f4" type="number" min="0" max="9" value="8" class="w-11 h-11 text-center text-lg font-black rounded-xl bg-red-950 border-2 border-amber-400 text-amber-200"></div><div class="flex justify-center gap-3 text-xs font-bold mb-2"><label><input type="radio" name="m-s4" value="exact" checked> 正彩 ($50,000)</label><label><input type="radio" name="m-s4" value="group"> 組彩 ($2,000)</label></div><button type="button" onclick="buyManualLotto()" class="btn-gold w-full py-2 rounded-xl text-sm">確認出票 ($25)</button>`;
+                }
             }
         };
         document.getElementById('btn-close-talk').onclick = () => modalTalk.classList.add('hidden');
         window.togN = (n, max) => { SFX.click(); manualSet.has(n) ? manualSet.delete(n) : (manualSet.size < max && manualSet.add(n)); openTalk('manual'); };
 
         function issueLotto(type, mode, picks, extra = {}) {
-            const cost = type === '539' ? 50 : 25; if (!canAfford(cost)) return;
+            const costMap = { lotto649: 50, superlotto: 100, '539': 50, winwin: 50, star3: 25, star4: 25, lehe39: 25, bingo: 25 };
+            const cost = costMap[type] || 25; if (!canAfford(cost)) return;
             state.cash -= cost; let title = '', detail = '', drawText = '', prize = 0;
-            if (type === '539') { const draw = randomPick(5, 39), hits = picks.filter(n => draw.includes(n)).length; prize = ({ 0:0, 1:0, 2:30, 3:150, 4:1000, 5:30000 })[hits] || 0; title = `今彩539 (${mode==='quick'?'快選':'自選'})`; detail = `選號: ${picks.join(', ')}`; drawText = `開獎: ${draw.join(', ')}｜中 ${hits} 碼`; }
-            else if (type === 'bingo') {
-                const draw = randomPick(20, 80);
-                if (extra.bs) { const big = draw.filter(n => n >= 41).length; prize = ((extra.bs === 'big' && big >= 13) || (extra.bs === 'small' && (20 - big) >= 13)) ? 80 : 0; title = `BINGO 猜${extra.bs==='big'?'大':'小'}`; detail = `預測 ${extra.bs==='big'?'大≥13':'小≥13'}`; drawText = `開獎 大${big}:小${20-big}`; }
-                else { const hits = picks.filter(n => draw.includes(n)).length; prize = ({ 0:0, 1:0, 2:30, 3:250 })[hits] || 0; title = `BINGO 3星`; detail = `選號: ${picks.join(', ')}`; drawText = `中 ${hits} 碼（開:${draw.slice(0,8).join(',')}...）`; }
-            } else {
+
+            if (type === 'lotto649') {
+                const pool = randomPick(7, 49), draw = pool.slice(0, 6).sort((a,b)=>a-b), special = pool[6];
+                const hits = picks.filter(n => draw.includes(n)).length, hitSp = picks.includes(special);
+                let tier = '未中獎';
+                if (hits === 6) { prize = 100000000; tier = '頭獎'; }
+                else if (hits === 5 && hitSp) { prize = 2000000; tier = '貳獎'; }
+                else if (hits === 5) { prize = 50000; tier = '參獎'; }
+                else if (hits === 4 && hitSp) { prize = 12000; tier = '肆獎'; }
+                else if (hits === 4) { prize = 2000; tier = '伍獎'; }
+                else if (hits === 3 && hitSp) { prize = 1000; tier = '陸獎'; }
+                else if (hits === 2 && hitSp) { prize = 400; tier = '柒獎'; }
+                else if (hits === 3) { prize = 400; tier = '普獎'; }
+                title = `大樂透 (${mode==='quick'?'快選':'自選'})`; detail = `選號: ${picks.join(', ')}`; drawText = `開獎: ${draw.join(', ')}｜特別號 ${special}｜${hits}${hitSp?'+特':''} (${tier})`;
+            } else if (type === 'superlotto') {
+                const draw1 = randomPick(6, 38), draw2 = 1 + Math.floor(Math.random() * 8), pick2 = extra.z2 || (1 + Math.floor(Math.random() * 8));
+                const h1 = picks.filter(n => draw1.includes(n)).length, h2 = (pick2 === draw2);
+                let tier = '未中獎';
+                if (h1 === 6 && h2) { prize = 200000000; tier = '頭獎'; }
+                else if (h1 === 6) { prize = 10000000; tier = '貳獎'; }
+                else if (h1 === 5 && h2) { prize = 150000; tier = '參獎'; }
+                else if (h1 === 5) { prize = 20000; tier = '肆獎'; }
+                else if (h1 === 4 && h2) { prize = 4000; tier = '伍獎'; }
+                else if (h1 === 4) { prize = 800; tier = '陸獎'; }
+                else if (h1 === 3 && h2) { prize = 400; tier = '柒獎'; }
+                else if (h1 === 2 && h2) { prize = 200; tier = '捌獎'; }
+                else if (h1 === 3) { prize = 100; tier = '玖獎'; }
+                else if (h1 === 1 && h2) { prize = 100; tier = '普獎'; }
+                title = `威力彩 (${mode==='quick'?'快選':'自選'})`; detail = `1區: ${picks.join(', ')}｜2區: ${pick2}`; drawText = `開獎1區: ${draw1.join(', ')}｜2區: ${draw2}｜中 ${h1}+${h2?1:0} (${tier})`;
+            } else if (type === '539') {
+                const draw = randomPick(5, 39), hits = picks.filter(n => draw.includes(n)).length;
+                prize = ({ 0:0, 1:0, 2:50, 3:300, 4:20000, 5:8000000 })[hits] || 0;
+                const tier = ({ 5:'頭獎', 4:'貳獎', 3:'參獎', 2:'肆獎' })[hits] || '未中獎';
+                title = `今彩539 (${mode==='quick'?'快選':'自選'})`; detail = `選號: ${picks.join(', ')}`; drawText = `開獎: ${draw.join(', ')}｜中 ${hits} 碼 (${tier})`;
+            } else if (type === 'winwin') {
+                const draw = randomPick(12, 24), hits = picks.filter(n => draw.includes(n)).length;
+                let tier = '未中獎';
+                if (hits === 12 || hits === 0) { prize = 15000000; tier = '頭獎'; }
+                else if (hits === 11 || hits === 1) { prize = 500000; tier = '貳獎'; }
+                else if (hits === 10 || hits === 2) { prize = 500; tier = '參獎'; }
+                else if (hits === 9 || hits === 3) { prize = 100; tier = '肆獎'; }
+                title = `雙贏彩 (${mode==='quick'?'快選':'自選'})`; detail = `選號: ${picks.join(', ')}`; drawText = `中 ${hits} 碼 (${tier})`;
+            } else if (type === 'lehe39') {
+                const k = extra.k || 2, draw = randomPick(5, 39), hits = picks.filter(n => draw.includes(n)).length;
+                if (hits === k) prize = ({ 2:1125, 3:11250, 4:212500 })[k];
+                title = `39樂合彩 ${k}合`; detail = `選號: ${picks.join(', ')}`; drawText = `開獎: ${draw.join(', ')}｜中 ${hits}/${k} 碼`;
+            } else if (type === 'bingo') {
+                const draw = randomPick(20, 80), big = draw.filter(n => n >= 41).length, odd = draw.filter(n => n % 2 === 1).length;
+                const bet = extra.bet;
+                if ((bet === 'big' && big >= 13) || (bet === 'small' && (20 - big) >= 13) || (bet === 'odd' && odd >= 13) || (bet === 'even' && (20 - odd) >= 13)) prize = 150;
+                const mapT = { big:'猜大', small:'猜小', odd:'猜單', even:'猜雙' };
+                title = `BINGO ${mapT[bet]}`; detail = `預測 ${mapT[bet]}≥13顆`; drawText = `開獎 大${big}:小${20-big}｜單${odd}:雙${20-odd}`;
+            } else if (type === 'star3') {
                 const draw = [0,1,2].map(() => String(Math.floor(Math.random()*10))), sm = extra.sm || 'exact';
-                if (sm === 'exact' && picks.join('') === draw.join('')) prize = 6000;
+                if (sm === 'exact' && picks.join('') === draw.join('')) prize = 5000;
                 if (sm === 'group' && [...picks].sort().join('') === [...draw].sort().join('')) prize = 1000;
                 title = `三星彩 ${sm==='exact'?'正彩':'組彩'}`; detail = `選號: ${picks.join('')}`; drawText = `開獎號碼: ${draw.join('')}`;
+            } else {
+                const draw = [0,1,2,3].map(() => String(Math.floor(Math.random()*10))), sm = extra.sm || 'exact';
+                if (sm === 'exact' && picks.join('') === draw.join('')) prize = 50000;
+                if (sm === 'group' && [...picks].sort().join('') === [...draw].sort().join('')) prize = 2000;
+                title = `四星彩 ${sm==='exact'?'正彩':'組彩'}`; detail = `選號: ${picks.join('')}`; drawText = `開獎號碼: ${draw.join('')}`;
             }
             state.tickets.unshift({ id: 'LT-' + Date.now().toString().slice(-6), title, detail, drawText, prize, status: 'ready' });
             logLedger(`買 ${title}`, -cost); saveState(); SFX.print(); modalTalk.classList.add('hidden');
             grannySay('印好囉！去兌獎桌就能先看到開獎號碼喔！', 'happy'); toast(`已印出 ${title}！`);
         }
-        window.buyQuickLotto = () => lottoType==='539' ? issueLotto('539','quick',randomPick(5,39)) : (lottoType==='bingo' ? issueLotto('bingo','quick',randomPick(3,80)) : issueLotto('star3','quick',[0,1,2].map(()=>String(Math.floor(Math.random()*10)))));
-        window.buyManualLotto = () => {
-            if (lottoType === '539') return manualSet.size===5 ? issueLotto('539','manual',[...manualSet].sort((a,b)=>a-b)) : toast('請選滿 5 碼！','bg-red-600 text-white');
-            if (lottoType === 'bingo') return manualSet.size===3 ? issueLotto('bingo','manual',[...manualSet].sort((a,b)=>a-b)) : toast('請選滿 3 碼！','bg-red-600 text-white');
-            issueLotto('star3','manual',[document.getElementById('m-d1').value,document.getElementById('m-d2').value,document.getElementById('m-d3').value].map(v=>String(Math.max(0,Math.min(9,Number(v)||0)))),{ sm: document.querySelector('input[name="m-s3"]:checked').value });
-        };
-        window.buyBingoBS = bs => issueLotto('bingo','manual',[],{ bs });
-        window.betSport = function(matchId, side) {
-            const bet = Number(document.getElementById('sp-amt').value); if (!canAfford(bet)) return;
-            const slot = getCurrentSlot(), m = MATCHES.find(x => x.id === matchId), pick = side==='home'?m.h:m.a, odds = side==='home'?m.hO:m.aO;
-            state.cash -= bet; state.tickets.unshift({ id: 'SP-' + Date.now().toString().slice(-6), title: `${m.name} (第${slot.roundOfDay}期)`, detail: `押${pick} $${bet} (${odds})`, drawText: '', prize: 0, status: 'pending_sport', slotId: slot.slotId, matchId, side, bet, odds });
-            logLedger(`運彩 ${m.name}`, -bet); saveState(); SFX.print(); modalTalk.classList.add('hidden'); toast(`已下注 ${pick} $${bet}！${slot.nextLabel} 自動開獎`);
-        };
-        window.settleSports = function(forceAll = false) {
-            const nowSlot = getCurrentSlot().slotId; let cnt = 0;
-            state.tickets.forEach(t => { if (t.status === 'pending_sport' && (forceAll || t.slotId < nowSlot)) { const res = getDeterministicScores(t.slotId || nowSlot); t.drawText = res[t.matchId].txt; t.prize = t.side === res[t.matchId].w ? Math.round(t.bet * t.odds) : 0; t.status = 'ready'; cnt++; } });
-            saveState(); renderDesk(); if (cnt > 0) { SFX.coin(); toast(`運彩開獎！${cnt} 張注單可去兌獎桌掃描！`, 'bg-emerald-400 text-emerald-950'); } else if (forceAll) toast('目前沒有待開獎的運彩注單');
-        };
 
-        setInterval(() => {
-            const slot = getCurrentSlot(), diffSec = Math.max(0, Math.floor((slot.nextDrawTime - Date.now()) / 1000)), txt = `${String(Math.floor(diffSec / 60)).padStart(2, '0')}:${String(diffSec % 60).padStart(2, '0')}`;
-            document.getElementById('sp-pill-timer').textContent = txt; document.getElementById('desk-sp-timer').textContent = `${slot.nextLabel} (${txt})`;
-            if (slot.slotId > state.lastCheckedSlot) { state.lastCheckedSlot = slot.slotId; settleSports(false); }
-        }, 1000);
+        window.buyQuickLotto = () => {
+            if (lottoType === 'lotto649') return issueLotto('lotto649', 'quick', randomPick(6, 49));
+            if (lottoType === 'superlotto') return issueLotto('superlotto', 'quick', randomPick(6, 38), { z2: 1 + Math.floor(Math.random() * 8) });
+            if (lottoType === '539') return issueLotto('539', 'quick', randomPick(5, 39));
+            if (lottoType === 'winwin') return issueLotto('winwin', 'quick', randomPick(12, 24));
+            if (lottoType === 'lehe39') return issueLotto('lehe39', 'quick', randomPick(leheKind, 39), { k: leheKind });
+            if (lottoType === 'star3') return issueLotto('star3', 'quick', [0,1,2].map(()=>String(Math.floor(Math.random()*10))));
+            issueLotto('star4', 'quick', [0,1,2,3].map(()=>String(Math.floor(Math.random()*10))));
+        };
+        window.buyManualLotto = () => {
+            if (lottoType === 'lotto649') return manualSet.size===6 ? issueLotto('lotto649','manual',[...manualSet].sort((a,b)=>a-b)) : toast('請選滿 6 碼！','bg-red-600 text-white');
+            if (lottoType === 'superlotto') return manualSet.size===6 ? issueLotto('superlotto','manual',[...manualSet].sort((a,b)=>a-b), { z2: manualZone2 }) : toast('第一區請選滿 6 碼！','bg-red-600 text-white');
+            if (lottoType === '539') return manualSet.size===5 ? issueLotto('539','manual',[...manualSet].sort((a,b)=>a-b)) : toast('請選滿 5 碼！','bg-red-600 text-white');
+            if (lottoType === 'winwin') return manualSet.size===12 ? issueLotto('winwin','manual',[...manualSet].sort((a,b)=>a-b)) : toast('請選滿 12 碼！','bg-red-600 text-white');
+            if (lottoType === 'lehe39') return manualSet.size===leheKind ? issueLotto('lehe39','manual',[...manualSet].sort((a,b)=>a-b), { k: leheKind }) : toast(`請選滿 ${leheKind} 碼！`,'bg-red-600 text-white');
+            if (lottoType === 'star3') return issueLotto('star3','manual',[document.getElementById('m-d1').value,document.getElementById('m-d2').value,document.getElementById('m-d3').value].map(v=>String(Math.max(0,Math.min(9,Number(v)||0)))),{ sm: document.querySelector('input[name="m-s3"]:checked').value });
+            issueLotto('star4','manual',[document.getElementById('m-f1').value,document.getElementById('m-f2').value,document.getElementById('m-f3').value,document.getElementById('m-f4').value].map(v=>String(Math.max(0,Math.min(9,Number(v)||0)))),{ sm: document.querySelector('input[name="m-s4"]:checked').value });
+        };
+        window.buyBingo = bet => issueLotto('bingo', 'manual', [], { bet });
 
         function spawnCoins(n = 14) { const r = document.getElementById('crt-box').getBoundingClientRect(), sx = r.left + r.width / 2, sy = r.top + r.height / 2; for (let i = 0; i < n; i++) { const c = document.createElement('div'); c.className = 'flying-coin'; c.textContent = '$'; c.style.left = sx + 'px'; c.style.top = sy + 'px'; c.style.setProperty('--tx', `${(Math.random()-0.5)*260}px`); c.style.setProperty('--ty', `${-80 - Math.random()*160}px`); document.body.appendChild(c); setTimeout(() => c.remove(), 900); } }
         function renderDesk() {
-            const ready = state.tickets.filter(t => t.status === 'ready'), pend = state.tickets.filter(t => t.status === 'pending_sport');
+            const ready = state.tickets.filter(t => t.status === 'ready');
             document.getElementById('desk-ready-list').innerHTML = ready.length ? ready.map(t => `<div class="bg-amber-50 text-stone-900 rounded-xl p-2.5 border border-dashed border-amber-600 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-black text-xs text-red-900 truncate">${t.title}</div><div class="text-[11px] text-stone-700">${t.detail}</div>${t.drawText ? `<div class="text-[11px] font-black mt-0.5 ${t.prize > 0 ? 'text-emerald-700' : 'text-rose-700'}">🔢 ${t.drawText} ${t.prize > 0 ? `(中 $${t.prize.toLocaleString()})` : '(未中)'}</div>` : ''}</div><button type="button" onclick="scanOne('${t.id}')" class="btn-gold px-2.5 py-1 rounded-lg text-[11px] shrink-0">掃描</button></div>`).join('') : `<div class="text-center text-xs text-amber-100/60 py-5">桌上目前沒有待掃描彩券</div>`;
-            document.getElementById('desk-pending-list').innerHTML = pend.length ? pend.map(t => `<div class="bg-amber-50/90 text-stone-900 rounded-xl p-2 border border-dashed border-emerald-600 text-xs"><div class="font-black text-emerald-900">${t.title}</div><div class="text-[11px]">${t.detail}</div></div>`).join('') : `<div class="text-center text-xs text-emerald-100/60 py-3">沒有未開獎運彩</div>`;
         }
         window.scanOne = function(id) {
             const idx = state.tickets.findIndex(t => t.id === id); if (idx === -1) return;
@@ -571,7 +640,6 @@
             else { SFX.lose(); document.getElementById('crt-main').textContent = '銘謝惠顧，再接再厲'; }
             document.getElementById('crt-sub').textContent = `共掃描 ${ready.length} 張彩券`; saveState(); renderDesk();
         };
-        document.getElementById('btn-desk-settle').onclick = () => settleSports(true);
 
         function showInfo(title, html) { SFX.click(); document.getElementById('info-title').textContent = title; document.getElementById('info-body').innerHTML = html; document.getElementById('modal-info').classList.remove('hidden'); }
         document.getElementById('btn-close-info').onclick = () => document.getElementById('modal-info').classList.add('hidden');
@@ -582,7 +650,7 @@
         };
         window.submitLB = async () => { const name = document.getElementById('lb-name').value.trim() || '無名乖孫'; state.playerName = name; SFX.coin(); await syncScoreToCloud(false); renderMarquee(); document.getElementById('btn-lb-top').click(); };
         document.getElementById('btn-ledger').onclick = () => showInfo('📒 我的帳本', `<div class="flex justify-between bg-black/40 p-2.5 rounded-xl border border-amber-500/40 mb-2 font-black"><span>目前欠阿嬤：</span><span class="text-red-400">$${state.debt.toLocaleString()}</span></div><div class="space-y-1.5 max-h-60 overflow-y-auto">${state.ledger.length ? state.ledger.map(l => `<div class="flex justify-between bg-black/30 px-2.5 py-1.5 rounded-lg text-xs"><span>[${l.time}] ${l.text}</span><span class="${l.amount>=0?'text-emerald-400':'text-red-400'} font-bold">${l.amount>=0?'+':''}$${l.amount.toLocaleString()}</span></div>`).join('') : '<div class="text-center text-amber-200/60 py-4">尚無記帳紀錄</div>'}</div>`);
-        document.getElementById('btn-help').onclick = () => showInfo('📖 玩法說明', `<p>1. 點擊 3D 玻璃櫃中的 <b>6 款超擬真刮刮樂</b> 進入綠色立體刮獎墊，按住拖曳即可刮開！</p><p>2. 點 <b>「我要買樂透 / 買運彩」</b> 跟阿嬤對話購買。去兌獎桌時不用掃描就能先看到開獎號碼。</p><p>3. 沒錢了隨時點頂部 <b>「🔄 投胎」</b> 即可重置回 <b>$5,000</b> 重玩（雲端榜單紀錄會永久保留）。</p><p>4. 點 <b>「排行」</b> 取好暱稱即可登錄最高金額，與朋友即時比拚！</p>`);
+        document.getElementById('btn-help').onclick = () => showInfo('📖 玩法說明', `<p>1. 點擊 3D 玻璃櫃中的 <b>6 款真實台彩機率刮刮樂</b> 刮獎，高面額雖然中獎率高，但很多是低於售價的安慰獎！</p><p>2. 點 <b>「買台彩全系列樂透」</b> 可玩大樂透、威力彩、今彩539、雙贏彩、三星彩、四星彩、39樂合彩與賓果。</p><p>3. 沒錢了隨時點頂部 <b>「🔄 投胎」</b> 即可重置回 <b>$5,000</b> 重玩（雲端榜單紀錄永久保留）。</p>`);
         document.getElementById('btn-mute').onclick = () => { SFX.muted = !SFX.muted; document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; };
 
         updateHUD();
