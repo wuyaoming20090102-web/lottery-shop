@@ -27,6 +27,7 @@
         .real-ticket-card { transform-style: preserve-3d; transition: transform 0.14s ease-out; box-shadow: 0 6px 0 #d6d3d1, 0 10px 0 #78716c, 0 20px 35px rgba(0,0,0,0.7); position: relative; }
         .watermark-layer { background-image: repeating-linear-gradient(-35deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 12px, transparent 12px, transparent 28px); }
         .metallic-title { background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #d97706 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.7)); }
+        .title-emoji { filter: drop-shadow(0 2px 2px rgba(0,0,0,0.65)); }
         .price-seal { background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 65%, #b45309); border: 2px solid #fffbeb; box-shadow: 0 2px 6px rgba(0,0,0,0.45); }
         .ribbon-banner { background: linear-gradient(90deg, #b91c1c 0%, #ef4444 50%, #991b1b 100%); border: 1.5px solid #fde047; box-shadow: 0 2px 5px rgba(0,0,0,0.4); }
         .barcode-stripes { height: 22px; background: repeating-linear-gradient(90deg, #111827 0px, #111827 2px, transparent 2px, transparent 4px, #111827 4px, #111827 5px, transparent 5px, transparent 8px, #111827 8px, #111827 11px, transparent 11px, transparent 13px); }
@@ -134,7 +135,7 @@
             </div>
             <div class="flex-1 flex flex-col items-center justify-center my-1">
                 <div id="sc-card-3d" class="real-ticket-card w-full rounded-2xl overflow-hidden border-[3px] border-amber-200 bg-white"></div>
-                <div id="sc-banner" class="hidden mt-3 w-full text-center text-sm font-black py-2.5 rounded-xl shadow-lg"></div>
+                <div id="sc-banner" class="hidden mt-3 w-full text-center text-sm font-black py-2.5 px-2 rounded-xl shadow-lg"></div>
             </div>
             <div class="space-y-2 mt-2 shrink-0 pb-1">
                 <button id="btn-sc-reveal" type="button" class="btn-dark w-full py-2.5 rounded-xl text-sm">懶得刮，幫我刮開</button>
@@ -148,7 +149,7 @@
                     <div id="crt-box" class="crt-screen rounded-xl p-3 min-h-[112px] flex flex-col justify-center">
                         <div class="text-xs text-emerald-400/80">GRANDMA-SCAN v10.0 [OFFICIAL]</div>
                         <div id="crt-main" class="text-2xl leading-tight mt-0.5">請點選下方彩券放上掃描機</div>
-                        <div id="crt-sub" class="text-sm text-amber-300 mt-0.5">未刮完的刮刮樂也會保留在這裡喔</div>
+                        <div id="crt-sub" class="text-sm text-amber-300 mt-0.5 leading-snug">未刮完的刮刮樂也會保留在這裡喔</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3 items-center">
@@ -410,12 +411,13 @@
         let curSc = { card: null, ticketId: null, prize: 0, done: false }, foilList = [];
 
         function buildRealTicket(card) {
-            const p = card.price, serial = makeSerial(); let total = 0, content = '';
-            const header = (emoji) => `<div class="flex items-center justify-between px-3 pt-2.5 pb-1.5 relative z-10"><div class="price-seal w-12 h-12 rounded-full flex flex-col items-center justify-center text-red-950 font-black leading-none shrink-0"><span class="text-[8px]">NT$</span><span class="text-xs">${p.toLocaleString()}</span></div><div class="text-center px-1"><div class="metallic-title text-xl font-black tracking-wider leading-none">${emoji} ${card.name}</div><div class="ribbon-banner inline-block text-amber-100 text-[10px] font-black px-2.5 py-0.5 rounded-full mt-1">${card.top}</div></div><div class="text-[9px] font-black text-amber-200/90 text-right leading-tight shrink-0">👵<br>阿嬤<br>彩券</div></div>`;
+            const p = card.price, serial = makeSerial(); let total = 0, content = '', breakdown = [];
+            const header = (emoji) => `<div class="flex items-center justify-between px-3 pt-2.5 pb-1.5 relative z-10"><div class="price-seal w-12 h-12 rounded-full flex flex-col items-center justify-center text-red-950 font-black leading-none shrink-0"><span class="text-[8px]">NT$</span><span class="text-xs">${p.toLocaleString()}</span></div><div class="text-center px-1"><div class="flex items-center justify-center gap-1"><span class="title-emoji text-xl leading-none">${emoji}</span><span class="metallic-title text-xl font-black tracking-wider leading-none">${card.name}</span></div><div class="ribbon-banner inline-block text-amber-100 text-[10px] font-black px-2.5 py-0.5 rounded-full mt-1">${card.top}</div></div><div class="text-[9px] font-black text-amber-200/90 text-right leading-tight shrink-0">👵<br>阿嬤<br>彩券</div></div>`;
 
             if (p === 100) {
                 total = pickWeightedPrize([{ p: 0.20, v: 100 }, { p: 0.08, v: 200 }, { p: 0.035, v: 300 }, { p: 0.012, v: 500 }, { p: 0.0029, v: 1000 }, { p: 0.0001, v: 300000 }]);
                 const winZone = total > 0 ? (Math.random() < 0.5 ? 1 : 2) : 0;
+                if (total > 0) breakdown.push({ zone: winZone === 1 ? '① 3同金額' : '② 元寶獎金', amount: total });
                 const z1Vals = winZone === 1 ? [total, total, total, 200, 500, 1000] : [100, 100, 200, 200, 500, 1000];
                 z1Vals.sort(() => Math.random() - 0.5);
                 const z2Win = winZone === 2;
@@ -424,16 +426,17 @@
                 content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#dc2626,#ea580c,#b45309)">${header('💰')}<div class="px-3 pb-2.5 space-y-2 text-[11px]">
                     <div class="bg-amber-100/95 text-red-950 rounded-xl p-2 border-2 border-amber-400">
                         <div class="font-black text-[10px] mb-1">① 刮出 3 個相同金額即得該金額</div>
-                        <div class="grid grid-cols-3 gap-1.5">${z1Vals.map(v => foilBox(`<span class="text-xs font-black text-red-700">$${v}</span>`, 'h-11 bg-white border border-red-400', '$', 'rounded-lg', 'coin')).join('')}</div>
+                        <div class="grid grid-cols-3 gap-1.5">${z1Vals.map(v => foilBox(`<span class="text-xs font-black text-red-700">$${v.toLocaleString()}</span>`, 'h-11 bg-white border border-red-400', '$', 'rounded-lg', 'coin')).join('')}</div>
                     </div>
                     <div class="bg-yellow-100/95 text-amber-950 rounded-xl p-2 border-2 border-red-400 flex items-center justify-between gap-2">
                         <div class="font-black text-[10px] leading-tight">② 刮出「💰元寶」<br>即得下方獎金</div>
-                        ${foilBox(`<span class="text-xs font-black ${z2Win?'text-red-700':'text-stone-600'}">${z2Sym}</span><span class="text-[11px] font-black text-amber-900">$${z2Amt}</span>`, 'w-28 h-12 bg-white border-2 border-amber-500', '刮開', 'rounded-lg', 'coin')}
+                        ${foilBox(`<span class="text-xs font-black ${z2Win?'text-red-700':'text-stone-600'}">${z2Sym}</span><span class="text-[11px] font-black text-amber-900">$${z2Amt.toLocaleString()}</span>`, 'w-28 h-12 bg-white border-2 border-amber-500', '刮開', 'rounded-lg', 'coin')}
                     </div>
                 </div>${ticketFooter(serial)}</div>`;
             } else if (p === 200) {
                 total = pickWeightedPrize([{ p: 0.21, v: 200 }, { p: 0.09, v: 300 }, { p: 0.04, v: 500 }, { p: 0.015, v: 1000 }, { p: 0.0049, v: 2000 }, { p: 0.0001, v: 2000000 }]);
                 const winZone = total > 0 ? (Math.random() < 0.5 ? 1 : 2) : 0;
+                if (total > 0) breakdown.push({ zone: winZone === 1 ? '① 幸運對碰' : '② 比大小', amount: total });
                 const lucky = randomPick(1, 30);
                 const yours = [pickNotIn(lucky, 30), pickNotIn(lucky, 30), pickNotIn(lucky, 30), pickNotIn(lucky, 30)];
                 const yAmts = [200, 300, 500, 1000];
@@ -446,16 +449,17 @@
                     <div class="bg-amber-100/95 text-red-950 rounded-xl p-2 border-2 border-amber-400">
                         <div class="font-black text-[10px] mb-1">① 幸運號碼對對碰（1 幸運號 vs 4 您的號）</div>
                         <div class="flex items-center gap-2 mb-1.5"><span class="text-[10px] font-black">幸運號：</span>${foilBox(`<span class="text-sm font-black text-red-700">${lucky[0]}</span>`, 'w-12 h-10 bg-yellow-200 border-2 border-red-500', '幸', 'rounded-full', 'gold')}</div>
-                        <div class="grid grid-cols-4 gap-1">${yours.map((n,i)=>foilBox(`<span class="text-xs font-black">${n}</span><span class="text-[9px] text-red-700 font-bold">$${yAmts[i]}</span>`, 'h-12 bg-white border border-amber-400', '?', 'rounded-lg', 'gold')).join('')}</div>
+                        <div class="grid grid-cols-4 gap-1">${yours.map((n,i)=>foilBox(`<span class="text-xs font-black">${n}</span><span class="text-[9px] text-red-700 font-bold">$${yAmts[i].toLocaleString()}</span>`, 'h-12 bg-white border border-amber-400', '?', 'rounded-lg', 'gold')).join('')}</div>
                     </div>
                     <div class="bg-rose-100/95 text-rose-950 rounded-xl p-2 border-2 border-rose-400">
                         <div class="font-black text-[10px] mb-1">② 比大小（您的數字 ＞ 莊家數字 即得獎金）</div>
-                        <div class="flex items-center gap-1.5">${foilBox(`<span class="text-[9px] text-blue-700 font-bold">您</span><span class="text-sm font-black text-blue-900">${pNum}</span>`, 'flex-1 h-12 bg-sky-50 border border-sky-300', '您', 'rounded-lg', 'vs')}<span class="text-[10px] font-black text-red-700">VS</span>${foilBox(`<span class="text-[9px] text-rose-700 font-bold">莊</span><span class="text-sm font-black text-rose-900">${gNum}</span>`, 'flex-1 h-12 bg-rose-50 border border-rose-300', '莊', 'rounded-lg', 'vs')}${foilBox(`<span class="text-[9px] font-bold">獎金</span><span class="text-xs font-black text-red-700">$${dAmt}</span>`, 'w-16 h-12 bg-yellow-100 border border-amber-500', 'NT$', 'rounded-lg', 'vs')}</div>
+                        <div class="flex items-center gap-1.5">${foilBox(`<span class="text-[9px] text-blue-700 font-bold">您</span><span class="text-sm font-black text-blue-900">${pNum}</span>`, 'flex-1 h-12 bg-sky-50 border border-sky-300', '您', 'rounded-lg', 'vs')}<span class="text-[10px] font-black text-red-700">VS</span>${foilBox(`<span class="text-[9px] text-rose-700 font-bold">莊</span><span class="text-sm font-black text-rose-900">${gNum}</span>`, 'flex-1 h-12 bg-rose-50 border border-rose-300', '莊', 'rounded-lg', 'vs')}${foilBox(`<span class="text-[9px] font-bold">獎金</span><span class="text-xs font-black text-red-700">$${dAmt.toLocaleString()}</span>`, 'w-16 h-12 bg-yellow-100 border border-amber-500', 'NT$', 'rounded-lg', 'vs')}</div>
                     </div>
                 </div>${ticketFooter(serial)}</div>`;
             } else if (p === 300) {
                 total = pickWeightedPrize([{ p: 0.22, v: 300 }, { p: 0.08, v: 500 }, { p: 0.04, v: 1000 }, { p: 0.015, v: 2000 }, { p: 0.0049, v: 5000 }, { p: 0.0001, v: 3000000 }]);
                 const winZone = total > 0 ? (1 + Math.floor(Math.random() * 3)) : 0;
+                if (total > 0) breakdown.push({ zone: winZone === 1 ? '① 找寶藏💎' : (winZone === 2 ? '② 3同金額' : '③ 幸運對碰'), amount: total });
                 const z1Win = winZone === 1;
                 const z1Syms = z1Win ? ['💎', '🐚', '🐟'] : ['🐚', '🐟', '🦀'];
                 z1Syms.sort(() => Math.random() - 0.5);
@@ -465,21 +469,22 @@
                 if (winZone === 3) yours[0] = lucky[0];
                 content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#0f172a,#1e1b4b,#78350f)">${header('💎')}<div class="px-3 pb-2 space-y-1.5 text-[11px]">
                     <div class="bg-sky-100 text-sky-950 rounded-xl p-1.5 border border-sky-400">
-                        <div class="font-black text-[10px] mb-1">① 找寶藏符號「💎」得 $${z1Win?total:500}</div>
+                        <div class="font-black text-[10px] mb-1">① 找寶藏符號「💎」得 $${(z1Win?total:500).toLocaleString()}</div>
                         <div class="grid grid-cols-3 gap-1">${z1Syms.map(s=>foilBox(`<span class="text-lg">${s}</span>`, 'h-10 bg-white border border-sky-400', '?', 'rounded-lg', 'gem')).join('')}</div>
                     </div>
                     <div class="bg-amber-100 text-amber-950 rounded-xl p-1.5 border border-amber-400">
                         <div class="font-black text-[10px] mb-1">② 刮出 3 個相同金額即得</div>
-                        <div class="grid grid-cols-3 gap-1">${z2Vals.map(v=>foilBox(`<span class="text-xs font-black text-red-700">$${v}</span>`, 'h-10 bg-white border border-amber-400', '$', 'rounded-lg', 'gem')).join('')}</div>
+                        <div class="grid grid-cols-3 gap-1">${z2Vals.map(v=>foilBox(`<span class="text-xs font-black text-red-700">$${v.toLocaleString()}</span>`, 'h-10 bg-white border border-amber-400', '$', 'rounded-lg', 'gem')).join('')}</div>
                     </div>
                     <div class="bg-emerald-100 text-emerald-950 rounded-xl p-1.5 border border-emerald-400 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1">${foilBox(`<span class="text-[8px]">幸</span><span class="text-xs font-black text-red-700">${lucky[0]}</span>`, 'w-10 h-10 bg-yellow-200 border border-red-500', '幸', 'rounded-full', 'gem')}<span class="text-[9px] font-black">對中得$${winZone===3?total:300}</span></div>
+                        <div class="flex items-center gap-1">${foilBox(`<span class="text-[8px]">幸</span><span class="text-xs font-black text-red-700">${lucky[0]}</span>`, 'w-10 h-10 bg-yellow-200 border border-red-500', '幸', 'rounded-full', 'gem')}<span class="text-[9px] font-black">對中得$${(winZone===3?total:300).toLocaleString()}</span></div>
                         <div class="flex gap-1">${yours.map(n=>foilBox(`<span class="text-xs font-black">${n}</span>`, 'w-10 h-10 bg-white border border-emerald-500', '?', 'rounded-lg', 'gem')).join('')}</div>
                     </div>
                 </div>${ticketFooter(serial)}</div>`;
             } else if (p === 500) {
                 total = pickWeightedPrize([{ p: 0.24, v: 500 }, { p: 0.10, v: 1000 }, { p: 0.045, v: 1500 }, { p: 0.018, v: 3000 }, { p: 0.0041, v: 5000 }, { p: 0.0001, v: 5000000 }]);
                 const winZone = total > 0 ? (1 + Math.floor(Math.random() * 3)) : 0;
+                if (total > 0) breakdown.push({ zone: winZone === 1 ? '① 幸運對碰' : (winZone === 2 ? '② 財神比大小' : '③ 集「財神」'), amount: total });
                 const lucky = randomPick(2, 40);
                 const yours = [pickNotIn(lucky, 40), pickNotIn(lucky, 40), pickNotIn(lucky, 40), pickNotIn(lucky, 40)];
                 if (winZone === 1) yours[0] = lucky[0];
@@ -489,59 +494,138 @@
                 const chars = z3Win ? ['財', '神'] : ['財', '運'];
                 content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#881337,#065f46)">${header('🧧')}<div class="px-2.5 pb-2 space-y-1.5 text-[11px]">
                     <div class="bg-amber-100 text-red-950 rounded-xl p-1.5 border border-amber-400">
-                        <div class="font-black text-[10px] mb-1">① 2 幸運號 vs 4 您的號（中得 $${winZone===1?total:500}）</div>
+                        <div class="font-black text-[10px] mb-1">① 2 幸運號 vs 4 您的號（中得 $${(winZone===1?total:500).toLocaleString()}）</div>
                         <div class="grid grid-cols-6 gap-1">${lucky.map(n=>foilBox(`<span class="text-[8px]">幸</span><span class="text-xs font-black text-red-700">${n}</span>`, 'h-10 bg-yellow-200 border border-red-500', '幸', 'rounded-full', 'fu')).join('')}${yours.map(n=>foilBox(`<span class="text-xs font-black">${n}</span>`, 'h-10 bg-white border border-amber-400', '?', 'rounded-lg', 'fu')).join('')}</div>
                     </div>
                     <div class="bg-rose-100 text-rose-950 rounded-xl p-1.5 border border-rose-400 space-y-1">
-                        <div class="font-black text-[10px]">② 財神比大小（2組，贏得 $${d1Win?total:500}）</div>
+                        <div class="font-black text-[10px]">② 財神比大小（2組，贏得 $${(d1Win?total:500).toLocaleString()}）</div>
                         <div class="flex items-center gap-1">${foilBox(`<span class="text-xs font-black text-blue-800">您 ${g1[0]}</span>`, 'flex-1 h-8 bg-white border border-rose-300', '您', 'rounded-lg', 'vs')}<span class="text-[9px] font-black text-red-700">VS</span>${foilBox(`<span class="text-xs font-black text-rose-800">財 ${g1[1]}</span>`, 'flex-1 h-8 bg-white border border-rose-300', '財', 'rounded-lg', 'vs')}</div>
                         <div class="flex items-center gap-1">${foilBox(`<span class="text-xs font-black text-blue-800">您 ${g2[0]}</span>`, 'flex-1 h-8 bg-white border border-rose-300', '您', 'rounded-lg', 'vs')}<span class="text-[9px] font-black text-red-700">VS</span>${foilBox(`<span class="text-xs font-black text-rose-800">財 ${g2[1]}</span>`, 'flex-1 h-8 bg-white border border-rose-300', '財', 'rounded-lg', 'vs')}</div>
                     </div>
                     <div class="bg-emerald-100 text-emerald-950 rounded-xl p-1.5 border border-emerald-400 flex items-center justify-between gap-2">
-                        <span class="font-black text-[10px]">③ 集滿「財神」2字<br>即得 $${z3Win?total:1000}</span>
+                        <span class="font-black text-[10px]">③ 集滿「財神」2字<br>即得 $${(z3Win?total:1000).toLocaleString()}</span>
                         <div class="flex gap-1.5">${chars.map(ch=>foilBox(`<span class="text-base font-black text-red-700">${ch}</span>`, 'w-12 h-10 bg-yellow-100 border-2 border-red-400', '?', 'rounded-lg', 'bag')).join('')}</div>
                     </div>
                 </div>${ticketFooter(serial)}</div>`;
             } else if (p === 1000) {
                 total = pickWeightedPrize([{ p: 0.325, v: 500 }, { p: 0.25, v: 1000 }, { p: 0.08, v: 2000 }, { p: 0.035, v: 5000 }, { p: 0.009, v: 10000 }, { p: 0.0009, v: 100000 }, { p: 0.0001, v: 12000000 }]);
                 const winZone = total > 0 ? (1 + Math.floor(Math.random() * 4)) : 0;
-                const lucky = randomPick(1, 50), yours = [pickNotIn(lucky, 50), pickNotIn(lucky, 50), pickNotIn(lucky, 50)];
-                if (winZone === 1) yours[0] = lucky[0];
+                const zoneNames = { 1: '① 幸運對碰', 2: '② 比大小', 3: '③ 3同符號', 4: '④ 加碼大紅包' };
+                if (total > 0) breakdown.push({ zone: zoneNames[winZone], amount: total });
+
+                // ① 幸運對碰
+                const lucky = randomPick(1, 50);
+                const yours = [pickNotIn(lucky, 50), pickNotIn(lucky, 50), pickNotIn(lucky, 50)];
+                const yAmts = [500, 1000, 2000];
+                if (winZone === 1) { yours[0] = lucky[0]; yAmts[0] = total; }
+
+                // ② 比大小
                 const dWin = winZone === 2;
+                const dAmt = dWin ? total : [500, 1000, 2000][Math.floor(Math.random() * 3)];
+
+                // ③ 3同符號
                 const t3 = winZone === 3 ? ['發', '發', '發'] : ['發', '財', '福'];
+                const t3Amt = winZone === 3 ? total : 5000;
+
+                // ④ 加碼大紅包
                 const z4Win = winZone === 4;
-                content = `<div class="watermark-layer" style="background:linear-gradient(180deg,#7f1d1d,#4c0519,#92400e)">${header('💰')}<div class="px-2.5 pb-2 space-y-1 text-[11px]">
-                    <div class="bg-amber-100 text-red-950 rounded-xl p-1.5 border border-amber-400 flex items-center justify-between gap-1">
-                        <span class="font-black text-[9px]">① 對碰</span>
-                        ${foilBox(`<span class="text-[8px]">幸</span><span class="text-xs font-black text-red-700">${lucky[0]}</span>`, 'w-9 h-9 bg-yellow-200 border border-red-500', '幸', 'rounded-full', 'fa')}
-                        ${yours.map(n=>foilBox(`<span class="text-xs font-black">${n}</span>`, 'w-9 h-9 bg-white border border-amber-400', '?', 'rounded-lg', 'fa')).join('')}
+
+                content = `<div class="watermark-layer relative overflow-hidden" style="background:radial-gradient(circle at 50% 0%, #b91c1c 0%, #7f1d1d 45%, #450a0a 100%)">
+                    <div class="absolute top-12 -left-4 text-5xl opacity-15 pointer-events-none select-none">🧧</div>
+                    <div class="absolute top-16 -right-4 text-5xl opacity-15 pointer-events-none select-none">✨</div>
+                    ${header('💰')}
+                    <div class="px-2.5 pb-2.5 space-y-2 text-[10px] relative z-10">
+                        <!-- 上排雙拼：左①對碰 / 右②比大小 -->
+                        <div class="grid grid-cols-12 gap-1.5 items-stretch">
+                            <div class="col-span-6 bg-gradient-to-b from-amber-50 to-amber-100 text-red-950 rounded-2xl p-1.5 border-2 border-amber-400 shadow-md flex flex-col justify-between">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-black text-[10px] bg-red-700 text-amber-200 px-1.5 py-0.5 rounded-full">① 幸運對碰</span>
+                                    <span class="text-[8px] font-bold text-red-700">對中即得</span>
+                                </div>
+                                <div class="flex items-center justify-center gap-1 mb-1">
+                                    ${foilBox(`<span class="text-[7px] text-red-700 font-bold">幸運號</span><span class="text-sm font-black text-red-800">${lucky[0]}</span>`, 'w-10 h-11 bg-yellow-200 border-2 border-red-500 shadow-inner', '幸', 'rounded-full', 'fa')}
+                                    <div class="text-[8px] font-black text-amber-700">VS</div>
+                                    <div class="grid grid-cols-3 gap-0.5">
+                                        ${yours.map((n,i)=>foilBox(`<span class="text-[11px] font-black text-stone-900 leading-none">${n}</span><span class="text-[7px] font-bold text-red-700">$${yAmts[i].toLocaleString()}</span>`, 'w-8 h-11 bg-white border border-amber-500', '?', 'rounded-md', 'gold')).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-6 bg-gradient-to-b from-rose-50 to-rose-100 text-rose-950 rounded-2xl p-1.5 border-2 border-rose-400 shadow-md flex flex-col justify-between">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-black text-[10px] bg-rose-700 text-white px-1.5 py-0.5 rounded-full">② 比大小</span>
+                                    <span class="text-[8px] font-bold text-rose-700">$${dAmt.toLocaleString()}</span>
+                                </div>
+                                <div class="flex items-center justify-center gap-1 my-auto">
+                                    ${foilBox(`<span class="text-[8px] text-blue-700 font-bold">您</span><span class="text-base font-black text-blue-900">${dWin?22:8}</span>`, 'flex-1 h-11 bg-sky-50 border-2 border-sky-400', '您', 'rounded-xl', 'gem')}
+                                    <span class="text-[10px] font-black text-red-700 italic">VS</span>
+                                    ${foilBox(`<span class="text-[8px] text-rose-700 font-bold">莊</span><span class="text-base font-black text-rose-900">${dWin?11:19}</span>`, 'flex-1 h-11 bg-rose-50 border-2 border-rose-400', '莊', 'rounded-xl', 'vs')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 中排：③ 3同符號 -->
+                        <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-emerald-50 rounded-2xl p-2 border-2 border-amber-300 shadow-md">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="font-black text-[10px] text-amber-200">③ 刮出 3 個相同符號即得 $${t3Amt.toLocaleString()}</span>
+                                <span class="text-[9px] font-black bg-amber-400 text-red-950 px-1.5 rounded">最高 $1,200萬</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                ${t3.map(s=>foilBox(`<span class="text-lg font-black text-red-700 drop-shadow-sm">${s}</span>`, 'h-11 bg-gradient-to-b from-white to-amber-50 border-2 border-amber-400 shadow-inner', '發', 'rounded-xl', 'money')).join('')}
+                            </div>
+                        </div>
+
+                        <!-- 下排壓軸：④ 加碼紅包區 -->
+                        <div class="bg-gradient-to-r from-red-600 via-red-500 to-amber-600 text-white rounded-2xl p-2 border-2 border-yellow-300 shadow-lg flex items-center justify-between gap-2 relative overflow-hidden">
+                            <div class="flex items-center gap-2 z-10">
+                                <div class="w-10 h-10 rounded-full bg-yellow-300 text-red-700 border-2 border-white flex items-center justify-center text-xl shadow shrink-0">🧧</div>
+                                <div>
+                                    <div class="font-black text-xs text-yellow-100 drop-shadow">④ 加碼大紅包</div>
+                                    <div class="text-[9px] text-amber-100/90 font-bold">刮開確認是否驚喜中獎</div>
+                                </div>
+                            </div>
+                            <div class="z-10 shrink-0">
+                                ${foilBox(`<span class="text-xs font-black ${z4Win?'text-red-700':'text-stone-700'}">${z4Win?`中 $${total.toLocaleString()}`:'銘謝惠顧'}</span>`, 'w-28 h-11 bg-yellow-100 border-2 border-yellow-300 shadow-md', '拆紅包', 'rounded-xl', 'bag')}
+                            </div>
+                        </div>
                     </div>
-                    <div class="bg-rose-100 text-rose-950 rounded-xl p-1.5 border border-rose-400 flex items-center gap-1">
-                        <span class="font-black text-[9px] shrink-0">② 比大小</span>
-                        ${foilBox(`<span class="text-xs font-black text-blue-800">您 ${dWin?22:8}</span>`, 'flex-1 h-8 bg-white border border-rose-300', '您', 'rounded-lg', 'fa')}
-                        <span class="text-[9px] font-black text-red-700">VS</span>
-                        ${foilBox(`<span class="text-xs font-black text-rose-800">莊 ${dWin?11:19}</span>`, 'flex-1 h-8 bg-white border border-rose-300', '莊', 'rounded-lg', 'fa')}
-                    </div>
-                    <div class="bg-emerald-100 text-emerald-950 rounded-xl p-1.5 border border-emerald-400 flex items-center justify-between gap-1">
-                        <span class="font-black text-[9px]">③ 3同符號</span>
-                        <div class="flex gap-1">${t3.map(s=>foilBox(`<span class="text-sm font-black text-red-700">${s}</span>`, 'w-12 h-8 bg-white border border-emerald-400', '?', 'rounded-md', 'fa')).join('')}</div>
-                    </div>
-                    <div class="bg-red-100 text-red-950 rounded-xl p-1.5 border-2 border-amber-400 flex items-center justify-between gap-2">
-                        <span class="font-black text-[10px]">④ 加碼紅包區</span>
-                        ${foilBox(`<span class="text-xs font-black ${z4Win?'text-red-700':'text-stone-600'}">${z4Win?`中 $${total.toLocaleString()}`:'銘謝惠顧'}</span>`, 'w-32 h-9 bg-yellow-100 border border-red-400', '刮開確認', 'rounded-lg', 'fa')}
-                    </div>
-                </div>${ticketFooter(serial)}</div>`;
+                    ${ticketFooter(serial)}
+                </div>`;
             } else {
-                // $2,000 2000萬超級紅包：對稱大張橫式排版（上3下3＋專屬主題刮膜）
-                total = pickWeightedPrize([{ p: 0.4003, v: 1000 }, { p: 0.20, v: 2000 }, { p: 0.06, v: 5000 }, { p: 0.025, v: 10000 }, { p: 0.007, v: 100000 }, { p: 0.0009, v: 1000000 }, { p: 0.0001, v: 20000000 }]);
+                total = pickWeightedPrize([
+                    { p: 0.4003, v: 1000 }, { p: 0.20, v: 2000 }, { p: 0.06, v: 5000 },
+                    { p: 0.025, v: 10000 }, { p: 0.007, v: 100000 }, { p: 0.0009, v: 1000000 },
+                    { p: 0.0001, v: 20000000 }
+                ]);
                 const winZone = total > 0 ? (1 + Math.floor(Math.random() * 5)) : 0;
-                const lucky = randomPick(2, 50), yours = [pickNotIn(lucky, 50), pickNotIn(lucky, 50), pickNotIn(lucky, 50), pickNotIn(lucky, 50)];
-                if (winZone === 1) yours[0] = lucky[0];
+                const zoneNames = {
+                    1: '① 幸運對碰',
+                    2: '② 比大小',
+                    3: '③ 3同金額',
+                    4: '④ 金鑰匙',
+                    5: '⑤ 超級紅包'
+                };
+                if (total > 0) breakdown.push({ zone: zoneNames[winZone], amount: total });
+
+                // ① & 👑 幸運對碰
+                const lucky = randomPick(2, 50);
+                const yours = [pickNotIn(lucky, 50), pickNotIn(lucky, 50), pickNotIn(lucky, 50), pickNotIn(lucky, 50)];
+                const yAmts = [1000, 2000, 5000, 10000];
+                if (winZone === 1) { yours[0] = lucky[0]; yAmts[0] = total; }
+
+                // ② 比大小
                 const dWin = winZone === 2;
+                const dAmt = dWin ? total : [1000, 2000, 5000][Math.floor(Math.random() * 3)];
+
+                // ③ 3同金額
                 const t3 = winZone === 3 ? [total, total, total] : [1000, 2000, 5000];
+
+                // ④ 金鑰匙（修掉淺紫字隱形 Bug + 顯示金額）
                 const charms = winZone === 4 ? ['🔑', '謝謝', '好運'] : ['🚗', '謝謝', '銘謝'];
                 charms.sort(() => Math.random() - 0.5);
+
+                // ⑤ 超級紅包
                 const z5Win = winZone === 5;
+
                 content = `<div class="watermark-layer" style="background:radial-gradient(circle at 50% 18%,#991b1b 0%,#450a0a 65%,#1c1917 100%)">${header('🎆')}<div class="px-2 pb-2 space-y-1.5 text-[10px]">
                     <div class="grid grid-cols-12 gap-1.5 items-stretch">
                         <div class="col-span-3 bg-gradient-to-b from-amber-900/90 to-stone-900/95 rounded-xl p-1 border-2 border-amber-300/90 flex flex-col justify-between">
@@ -550,30 +634,30 @@
                         </div>
                         <div class="col-span-6 bg-gradient-to-b from-amber-800/95 via-stone-900/95 to-amber-950/95 rounded-2xl p-1.5 border-2 border-yellow-300 shadow-lg flex flex-col justify-between">
                             <div class="text-[9px] font-black text-yellow-200 text-center">👑 您的幸運號碼（對中即得）</div>
-                            <div class="grid grid-cols-2 gap-1">${yours.map(n=>foilBox(`<span class="text-xs font-black text-amber-950">${n}</span>`, 'h-8 bg-amber-50 border border-yellow-400', '?', 'rounded-lg', 'crown')).join('')}</div>
+                            <div class="grid grid-cols-2 gap-1">${yours.map((n,i)=>foilBox(`<span class="text-xs font-black text-amber-950 leading-none">${n}</span><span class="text-[8px] font-bold text-red-700">$${yAmts[i].toLocaleString()}</span>`, 'h-8 bg-amber-50 border border-yellow-400', '?', 'rounded-lg', 'crown')).join('')}</div>
                         </div>
                         <div class="col-span-3 bg-gradient-to-b from-emerald-950/95 to-stone-900/95 rounded-xl p-1 border-2 border-amber-300/90 flex flex-col justify-between">
                             <div class="text-[8px] font-black text-emerald-200 text-center">③ 3同金額</div>
-                            <div class="grid grid-cols-1 gap-0.5">${t3.map(v=>foilBox(`<span class="text-[9px] font-black text-emerald-900">$${v}</span>`, 'h-5 bg-emerald-50 border border-emerald-400', '$', 'rounded', 'money')).join('')}</div>
+                            <div class="grid grid-cols-1 gap-0.5">${t3.map(v=>foilBox(`<span class="text-[9px] font-black text-emerald-900">$${v.toLocaleString()}</span>`, 'h-5 bg-emerald-50 border border-emerald-400', '$', 'rounded', 'money')).join('')}</div>
                         </div>
                     </div>
                     <div class="grid grid-cols-12 gap-1.5 items-stretch">
                         <div class="col-span-4 bg-gradient-to-b from-rose-950/95 to-stone-900/95 rounded-xl p-1 border-2 border-amber-300/90 flex flex-col justify-between">
-                            <div class="text-[8px] font-black text-rose-200 text-center">② 比大小</div>
+                            <div class="text-[8px] font-black text-rose-200 text-center">② 比大小 ($${dAmt.toLocaleString()})</div>
                             <div class="flex items-center gap-0.5">${foilBox(`<span class="text-[9px] font-black text-blue-900">您${dWin?24:7}</span>`, 'flex-1 h-9 bg-white border border-rose-300', '您', 'rounded-md', 'vs')}<span class="text-[8px] font-black text-amber-300">VS</span>${foilBox(`<span class="text-[9px] font-black text-rose-900">莊${dWin?9:21}</span>`, 'flex-1 h-9 bg-white border border-rose-300', '莊', 'rounded-md', 'vs')}</div>
                         </div>
                         <div class="col-span-4 bg-gradient-to-b from-purple-950/95 to-stone-900/95 rounded-xl p-1 border-2 border-amber-300/90 flex flex-col justify-between">
                             <div class="text-[8px] font-black text-purple-200 text-center">④ 🔑金鑰匙</div>
-                            <div class="grid grid-cols-3 gap-0.5">${charms.map(c=>foilBox(`<span class="text-[11px] font-black">${c}</span>`, 'h-9 bg-purple-50 border border-purple-400', '?', 'rounded-md', 'key')).join('')}</div>
+                            <div class="grid grid-cols-3 gap-0.5">${charms.map(c=>foilBox(`<span class="text-[10px] font-black text-purple-950">${c}</span>${c==='🔑'?`<span class="text-[7px] font-bold text-red-700">$${total.toLocaleString()}</span>`:''}`, 'h-9 bg-purple-50 border border-purple-400', '?', 'rounded-md', 'key')).join('')}</div>
                         </div>
                         <div class="col-span-4 bg-gradient-to-b from-stone-900 to-red-950 rounded-xl p-1 border-2 border-yellow-300 flex flex-col justify-between">
                             <div class="text-[8px] font-black text-yellow-200 text-center">⑤ 超級紅包</div>
-                            ${foilBox(`<span class="text-[10px] font-black ${z5Win?'text-red-700':'text-stone-600'}">${z5Win?`中$${total.toLocaleString()}`:'銘謝惠顧'}</span>`, 'w-full h-9 bg-yellow-100 border border-amber-400', '紅包', 'rounded-md', 'bag')}
+                            ${foilBox(`<span class="text-[10px] font-black ${z5Win?'text-red-700':'text-stone-700'}">${z5Win?`中 $${total.toLocaleString()}`:'銘謝惠顧'}</span>`, 'w-full h-9 bg-yellow-100 border border-amber-400', '紅包', 'rounded-md', 'bag')}
                         </div>
                     </div>
                 </div>${ticketFooter(serial)}</div>`;
             }
-            return { content, total };
+            return { content, total, breakdown };
         }
 
         const FOIL_THEMES = {
@@ -613,19 +697,19 @@
                 g.addColorStop(0, th.c1); g.addColorStop(0.5, th.c2); g.addColorStop(1, th.c3);
                 ctx.fillStyle = g;
                 ctx.fillRect(0, 0, cv.width, cv.height);
-                ctx.globalAlpha = 0.35;
-                ctx.font = `900 ${Math.min(14, Math.max(9, Math.round(Math.min(cv.width, cv.height) * 0.42)))}px "Noto Sans TC", sans-serif`;
+                ctx.globalAlpha = 0.22;
+                ctx.font = `900 ${Math.min(13, Math.max(8, Math.round(Math.min(cv.width, cv.height) * 0.36)))}px "Noto Sans TC", sans-serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                for (let y = 10; y < cv.height; y += 18) {
-                    for (let x = 10; x < cv.width; x += 20) {
+                for (let y = 12; y < cv.height; y += 20) {
+                    for (let x = 12; x < cv.width; x += 22) {
                         ctx.fillText(th.sym, x, y);
                     }
                 }
                 ctx.globalAlpha = 1;
                 if (label) {
                     ctx.fillStyle = th.txt;
-                    ctx.font = `900 ${Math.min(12, Math.max(8, Math.round(cv.height * 0.28)))}px "Noto Sans TC", sans-serif`;
+                    ctx.font = `900 ${Math.min(12, Math.max(8, Math.round(cv.height * 0.3)))}px "Noto Sans TC", sans-serif`;
                     ctx.fillText(label, cv.width / 2, cv.height / 2);
                 }
                 foilList.push({ cv, ctx, pct: 0, cleared: false });
@@ -655,7 +739,20 @@
             SFX.print();
             const built = buildRealTicket(card);
             const ticketId = 'SC-' + Date.now().toString().slice(-6);
-            state.tickets.unshift({ id: ticketId, type: 'scratch', cardPrice: card.price, title: `《${card.name}》($${card.price})`, detail: card.rule, drawText: '', prize: built.total, htmlContent: built.content, scratched: false, status: 'ready' });
+            state.tickets.unshift({
+                id: ticketId,
+                type: 'scratch',
+                cardPrice: card.price,
+                cost: card.price,
+                breakdown: built.breakdown || [],
+                title: `《${card.name}》($${card.price})`,
+                detail: card.rule,
+                drawText: '',
+                prize: built.total,
+                htmlContent: built.content,
+                scratched: false,
+                status: 'ready'
+            });
             saveState();
             curSc = { card, ticketId, prize: built.total, done: false };
             scCard3d.innerHTML = built.content;
@@ -688,10 +785,32 @@
             document.getElementById('btn-sc-reveal').classList.add('hidden');
             document.getElementById('btn-sc-to-desk').classList.remove('hidden');
             const t = state.tickets.find(x => x.id === curSc.ticketId);
-            if (t) { t.scratched = true; t.drawText = curSc.prize > 0 ? `刮中 $${curSc.prize.toLocaleString()}` : '未中獎'; saveState(); }
-            const b = document.getElementById('sc-banner'); b.classList.remove('hidden');
-            if (curSc.prize > 0) { SFX.fanfare(); b.textContent = `🎉 恭喜刮中 $${curSc.prize.toLocaleString()}！快拿給阿嬤兌獎！`; b.className = 'mt-3 w-full text-center text-sm font-black py-2.5 rounded-xl bg-amber-400 text-red-950 shadow-lg'; }
-            else { SFX.lose(); b.textContent = '😅 沒中耶，拿給阿嬤掃描確認一下吧！'; b.className = 'mt-3 w-full text-center text-sm font-black py-2.5 rounded-xl bg-black/50 text-amber-200'; }
+            const cost = curSc.card ? curSc.card.price : 0;
+            const net = curSc.prize - cost;
+            const netStr = net >= 0 ? `淨賺 +$${net.toLocaleString()}` : `淨賠 -$${Math.abs(net).toLocaleString()}`;
+            const detailStr = (t && t.breakdown && t.breakdown.length)
+                ? t.breakdown.map(x => `${x.zone} $${x.amount.toLocaleString()}`).join(' + ')
+                : '無中獎區';
+
+            if (t) {
+                t.scratched = true;
+                t.drawText = curSc.prize > 0
+                    ? `${detailStr}｜成本 $${cost.toLocaleString()}｜${netStr}`
+                    : `未中獎｜成本 $${cost.toLocaleString()}｜${netStr}`;
+                saveState();
+            }
+
+            const b = document.getElementById('sc-banner');
+            b.classList.remove('hidden');
+            if (curSc.prize > 0) {
+                SFX.fanfare();
+                b.innerHTML = `🎉 ${detailStr}<br><span class="text-xs">總獎金 $${curSc.prize.toLocaleString()} － 成本 $${cost.toLocaleString()} ＝ <b>${netStr}</b></span>`;
+                b.className = 'mt-3 w-full text-center text-sm font-black py-2.5 px-2 rounded-xl bg-amber-400 text-red-950 shadow-lg leading-snug';
+            } else {
+                SFX.lose();
+                b.innerHTML = `😅 沒中耶｜成本 $${cost.toLocaleString()}｜<b>${netStr}</b><br><span class="text-xs">拿給阿嬤掃描確認一下吧！</span>`;
+                b.className = 'mt-3 w-full text-center text-sm font-black py-2.5 px-2 rounded-xl bg-black/50 text-amber-200 leading-snug';
+            }
         }
         document.getElementById('btn-sc-reveal').onclick = finishScratch;
         document.getElementById('btn-sc-to-desk').onclick = () => showScene('desk');
@@ -815,7 +934,9 @@
                 if (sm === 'group' && [...picks].sort().join('') === [...draw].sort().join('')) prize = 2000;
                 title = `四星彩 ${sm==='exact'?'正彩':'組彩'}`; detail = `選號: ${picks.join('')}`; drawText = `開獎號碼: ${draw.join('')}`;
             }
-            state.tickets.unshift({ id: 'LT-' + Date.now().toString().slice(-6), type: 'lotto', scratched: true, title, detail, drawText, prize, status: 'ready' });
+            const net = prize - cost;
+            const netStr = net >= 0 ? `淨賺 +$${net.toLocaleString()}` : `淨賠 -$${Math.abs(net).toLocaleString()}`;
+            state.tickets.unshift({ id: 'LT-' + Date.now().toString().slice(-6), type: 'lotto', cost, scratched: true, title, detail, drawText: `${drawText}｜成本 $${cost}｜${netStr}`, prize, status: 'ready' });
             logLedger(`買 ${title}`, -cost); saveState(); SFX.print(); modalTalk.classList.add('hidden');
             grannySay('印好囉！去兌獎桌就能先看到開獎號碼喔！', 'happy'); toast(`已印出 ${title}！`);
         }
@@ -850,7 +971,7 @@
                     <div class="min-w-0">
                         <div class="font-black text-xs text-red-900 truncate flex items-center gap-1">${t.title}${isUnscratched ? '<span class="text-[9px] bg-orange-500 text-white px-1.5 py-0.5 rounded-full">未刮完</span>' : ''}</div>
                         <div class="text-[11px] text-stone-700">${t.detail}</div>
-                        ${isUnscratched ? '<div class="text-[10px] font-bold text-orange-700 mt-0.5">可點「繼續刮」享受樂趣，或直接掃描兌獎</div>' : (t.drawText ? `<div class="text-[11px] font-black mt-0.5 ${t.prize > 0 ? 'text-emerald-700' : 'text-rose-700'}">🔢 ${t.drawText} ${t.prize > 0 ? `(中 $${t.prize.toLocaleString()})` : '(未中)'}</div>` : '')}
+                        ${isUnscratched ? '<div class="text-[10px] font-bold text-orange-700 mt-0.5">可點「繼續刮」享受樂趣，或直接掃描兌獎</div>' : (t.drawText ? `<div class="text-[11px] font-black mt-0.5 ${t.prize > 0 ? 'text-emerald-700' : 'text-rose-700'}">🔢 ${t.drawText}</div>` : '')}
                     </div>
                     <div class="flex flex-col gap-1 shrink-0">
                         ${isUnscratched ? `<button type="button" onclick="resumeScratch('${t.id}')" class="bg-emerald-600 text-white font-black px-2.5 py-1 rounded-lg text-[10px]">繼續刮</button>` : ''}
@@ -863,18 +984,45 @@
         window.scanOne = function(id) {
             const idx = state.tickets.findIndex(t => t.id === id); if (idx === -1) return;
             const t = state.tickets.splice(idx, 1)[0], box = document.getElementById('scanner-box'); box.classList.add('scanner-active'); SFX.beep(); setTimeout(() => box.classList.remove('scanner-active'), 400);
-            const resultDesc = t.drawText || (t.prize > 0 ? `刮中 $${t.prize.toLocaleString()}` : '未中獎');
-            if (t.prize > 0) { state.cash += t.prize; logLedger(`兌獎 ${t.title}`, t.prize); SFX.coin(); spawnCoins(16); document.getElementById('crt-main').textContent = `中獎！ +$${t.prize.toLocaleString()}`; document.getElementById('crt-sub').textContent = `${t.title}｜${resultDesc}`; toast(`中獎入帳 +$${t.prize.toLocaleString()}！`, 'bg-emerald-400 text-emerald-950'); }
-            else { SFX.lose(); document.getElementById('crt-main').textContent = '銘謝惠顧，再接再厲'; document.getElementById('crt-sub').textContent = `${t.title}｜${resultDesc}`; }
+            const cost = t.cost || t.cardPrice || 0;
+            const net = t.prize - cost;
+            const netStr = net >= 0 ? `淨賺 +$${net.toLocaleString()}` : `淨賠 -$${Math.abs(net).toLocaleString()}`;
+            const detailStr = (t.breakdown && t.breakdown.length)
+                ? t.breakdown.map(x => `${x.zone} $${x.amount.toLocaleString()}`).join(' + ')
+                : (t.drawText || (t.prize > 0 ? `中獎 $${t.prize.toLocaleString()}` : '未中獎'));
+            if (t.prize > 0) {
+                state.cash += t.prize;
+                logLedger(`兌獎 ${t.title} (${netStr})`, t.prize);
+                SFX.coin(); spawnCoins(16);
+                document.getElementById('crt-main').textContent = `中獎 +$${t.prize.toLocaleString()} (${netStr})`;
+                document.getElementById('crt-sub').textContent = `${t.title}｜${detailStr}`;
+                toast(`中獎入帳 +$${t.prize.toLocaleString()}（${netStr}）！`, 'bg-emerald-400 text-emerald-950');
+            } else {
+                SFX.lose();
+                document.getElementById('crt-main').textContent = `銘謝惠顧 (${netStr})`;
+                document.getElementById('crt-sub').textContent = `${t.title}｜成本 $${cost.toLocaleString()}`;
+            }
             saveState(); renderDesk();
         };
         document.getElementById('btn-scan-all').onclick = () => {
             if (!state.tickets.length) return toast('沒有可掃描的彩券！');
-            const sum = state.tickets.reduce((a, b) => a + b.prize, 0), cnt = state.tickets.length;
+            const sum = state.tickets.reduce((a, b) => a + b.prize, 0);
+            const totalCost = state.tickets.reduce((a, b) => a + (b.cost || b.cardPrice || 0), 0);
+            const net = sum - totalCost;
+            const netStr = net >= 0 ? `淨賺 +$${net.toLocaleString()}` : `淨賠 -$${Math.abs(net).toLocaleString()}`;
+            const cnt = state.tickets.length;
             state.tickets = []; SFX.beep();
-            if (sum > 0) { state.cash += sum; logLedger(`批次兌獎 ${cnt}張`, sum); SFX.coin(); spawnCoins(22); document.getElementById('crt-main').textContent = `批次總獎金 +$${sum.toLocaleString()}`; }
-            else { SFX.lose(); document.getElementById('crt-main').textContent = '銘謝惠顧，再接再厲'; }
-            document.getElementById('crt-sub').textContent = `共掃描 ${cnt} 張彩券`; saveState(); renderDesk();
+            if (sum > 0) {
+                state.cash += sum;
+                logLedger(`批次兌獎 ${cnt}張 (${netStr})`, sum);
+                SFX.coin(); spawnCoins(22);
+                document.getElementById('crt-main').textContent = `總獎金 +$${sum.toLocaleString()} (${netStr})`;
+            } else {
+                SFX.lose();
+                document.getElementById('crt-main').textContent = `全部未中 (${netStr})`;
+            }
+            document.getElementById('crt-sub').textContent = `共掃描 ${cnt} 張｜總成本 $${totalCost.toLocaleString()}`;
+            saveState(); renderDesk();
         };
 
         function showInfo(title, html) { SFX.click(); document.getElementById('info-title').textContent = title; document.getElementById('info-body').innerHTML = html; document.getElementById('modal-info').classList.remove('hidden'); }
@@ -886,7 +1034,7 @@
         };
         window.submitLB = async () => { const name = document.getElementById('lb-name').value.trim() || '無名乖孫'; state.playerName = name; SFX.coin(); await syncScoreToCloud(false); renderMarquee(); document.getElementById('btn-lb-top').click(); };
         document.getElementById('btn-ledger').onclick = () => showInfo('📒 我的帳本', `<div class="flex justify-between bg-black/40 p-2.5 rounded-xl border border-amber-500/40 mb-2 font-black"><span>目前欠阿嬤：</span><span class="text-red-400">$${state.debt.toLocaleString()}</span></div><div class="space-y-1.5 max-h-60 overflow-y-auto">${state.ledger.length ? state.ledger.map(l => `<div class="flex justify-between bg-black/30 px-2.5 py-1.5 rounded-lg text-xs"><span>[${l.time}] ${l.text}</span><span class="${l.amount>=0?'text-emerald-400':'text-red-400'} font-bold">${l.amount>=0?'+':''}$${l.amount.toLocaleString()}</span></div>`).join('') : '<div class="text-center text-amber-200/60 py-4">尚無記帳紀錄</div>'}</div>`);
-        document.getElementById('btn-help').onclick = () => showInfo('📖 玩法說明', `<p>1. 點擊 3D 玻璃櫃中的 <b>6 款阿嬤彩券多區刮刮樂</b>，每款都有專屬彩色主題刮膜與真實機率！</p><p>2. <b>不怕跳出吃票</b>：買完刮刮樂如果中途跳出，未刮完的彩券會自動保留在兌獎桌，可以隨時「繼續刮」或直接「掃描」兌獎。</p><p>3. 點 <b>「買阿嬤全系列樂透」</b> 可玩大樂透、威力彩、今彩539、雙贏彩、三星彩、四星彩、39樂合彩與賓果。</p><p>4. 沒錢了隨時點頂部 <b>「🔄 投胎」</b> 即可重置回 <b>$5,000</b> 重玩（雲端榜單紀錄永久保留）。</p>`);
+        document.getElementById('btn-help').onclick = () => showInfo('📖 玩法說明', `<p>1. 點擊 3D 玻璃櫃中的 <b>6 款阿嬤彩券多區刮刮樂</b>，每款都有專屬彩色主題刮膜與真實機率！</p><p>2. <b>清晰兌獎與淨賺計算</b>：刮開後直接顯示哪一區中獎、總獎金與扣除票價後的<b>淨賺／淨賠</b>。</p><p>3. <b>不怕跳出吃票</b>：中途跳出會自動保留在兌獎桌，隨時可「繼續刮」或直接「掃描」兌獎。</p><p>4. 沒錢了隨時點頂部 <b>「🔄 投胎」</b> 即可重置回 <b>$5,000</b> 重玩（雲端榜單紀錄永久保留）。</p>`);
         document.getElementById('btn-mute').onclick = () => { SFX.muted = !SFX.muted; document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; };
 
         updateHUD();
